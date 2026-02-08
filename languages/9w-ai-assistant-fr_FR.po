@@ -1,0 +1,723 @@
+# Translation of 9W AI Writing Assistant in French (France)
+# This file is distributed under the same license as the 9W AI Writing Assistant plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: 9W AI Writing Assistant 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/9w-ai-assistant\n"
+"POT-Creation-Date: 2026-02-06 00:00:00+00:00\n"
+"PO-Revision-Date: 2026-02-06 00:00:00+00:00\n"
+"Last-Translator: David Brabyn - 9W\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: WordPress\n"
+"X-Domain: 9w-ai-assistant\n"
+
+#: Plugin headers
+msgid "9W AI Writing Assistant"
+msgstr "9W Assistant d'écriture IA"
+
+msgid "9W AI Assistant"
+msgstr "9W Assistant IA"
+
+msgid "AI Assistant"
+msgstr "Assistant IA"
+
+#: Admin tabs
+msgid "Site Profile"
+msgstr "Profil du site"
+
+msgid "Writing Style"
+msgstr "Style d'écriture"
+
+msgid "AI Providers"
+msgstr "Fournisseurs IA"
+
+msgid "Spell Checker"
+msgstr "Correcteur orthographique"
+
+msgid "Usage & Stats"
+msgstr "Utilisation & Stats"
+
+#: Site Profile tab
+msgid "About Your Site"
+msgstr "À propos de votre site"
+
+msgid "These answers help the AI understand your website and write content that fits naturally."
+msgstr "Ces réponses aident l'IA à comprendre votre site web et à rédiger du contenu qui s'intègre naturellement."
+
+msgid "What does your site/organization do?"
+msgstr "Que fait votre site/organisation ?"
+
+msgid "e.g. We run a commercial gym offering group fitness classes, personal training, and nutrition coaching."
+msgstr "ex. Nous gérons une salle de sport proposant des cours collectifs, du coaching personnel et du conseil en nutrition."
+
+msgid "Website type"
+msgstr "Type de site"
+
+msgid "Business / services"
+msgstr "Entreprise / services"
+
+msgid "E-commerce / shop"
+msgstr "E-commerce / boutique"
+
+msgid "Blog / magazine"
+msgstr "Blog / magazine"
+
+msgid "Portfolio / agency"
+msgstr "Portfolio / agence"
+
+msgid "Non-profit / association"
+msgstr "Association / organisme à but non lucratif"
+
+msgid "Other"
+msgstr "Autre"
+
+msgid "Specify..."
+msgstr "Préciser..."
+
+msgid "Industry"
+msgstr "Secteur d'activité"
+
+msgid "Geographic focus"
+msgstr "Zone géographique"
+
+msgid "Your Audience"
+msgstr "Votre audience"
+
+msgid "Who is your primary audience?"
+msgstr "Quel est votre public cible ?"
+
+msgid "Audience expertise level"
+msgstr "Niveau d'expertise du public"
+
+msgid "Beginners — explain everything"
+msgstr "Débutants — tout expliquer"
+
+msgid "Knowledgeable — use domain terminology freely"
+msgstr "Connaisseurs — utiliser librement la terminologie"
+
+msgid "Expert / professional — assume deep knowledge"
+msgstr "Experts / professionnels — supposer une connaissance approfondie"
+
+msgid "How should the site address readers?"
+msgstr "Comment le site doit-il s'adresser aux lecteurs ?"
+
+msgid "Formal — e.g. \"vous\" in French, formal \"you\" in English"
+msgstr "Formel — ex. « vous » en français"
+
+msgid "Informal — e.g. \"tu\" in French, casual \"you\" in English"
+msgstr "Informel — ex. « tu » en français"
+
+msgid "Third person / impersonal — avoids direct address"
+msgstr "Troisième personne / impersonnel — évite l'adresse directe"
+
+msgid "Glossary"
+msgstr "Lexique"
+
+msgid "Key terms the AI should use naturally"
+msgstr "Termes clés que l'IA devrait utiliser naturellement"
+
+msgid "One term per line..."
+msgstr "Un terme par ligne..."
+
+msgid "One term per line. Example: dénivelé positif (D+)"
+msgstr "Un terme par ligne. Exemple : dénivelé positif (D+)"
+
+msgid "Terms to avoid"
+msgstr "Termes à éviter"
+
+msgid "Clichés, competitor names, or phrases you never want the AI to use."
+msgstr "Clichés, noms de concurrents ou expressions que l'IA ne doit jamais utiliser."
+
+msgid "Save Profile"
+msgstr "Enregistrer le profil"
+
+msgid "Profile %d%% complete"
+msgstr "Profil complété à %d%%"
+
+#: Writing Style tab
+msgid "Tone & Voice of Generated Text"
+msgstr "Ton & voix du texte généré"
+
+msgid "Formality"
+msgstr "Formalité"
+
+msgid "Casual"
+msgstr "Décontracté"
+
+msgid "Formal"
+msgstr "Formel"
+
+msgid "Enthusiasm"
+msgstr "Enthousiasme"
+
+msgid "Neutral"
+msgstr "Neutre"
+
+msgid "Very enthusiastic"
+msgstr "Très enthousiaste"
+
+msgid "Complexity"
+msgstr "Complexité"
+
+msgid "Simple"
+msgstr "Simple"
+
+msgid "Sophisticated"
+msgstr "Sophistiqué"
+
+msgid "Sentence length"
+msgstr "Longueur des phrases"
+
+msgid "Short"
+msgstr "Courtes"
+
+msgid "Long"
+msgstr "Longues"
+
+msgid "Emoji usage"
+msgstr "Utilisation des émojis"
+
+msgid "Never"
+msgstr "Jamais"
+
+msgid "Sparingly"
+msgstr "Avec parcimonie"
+
+msgid "Freely"
+msgstr "Librement"
+
+msgid "Exclamation marks"
+msgstr "Points d'exclamation"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "Rarely"
+msgstr "Rarement"
+
+msgid "Per Post Type Style (optional)"
+msgstr "Style par type de publication (facultatif)"
+
+msgid "Use default style"
+msgstr "Utiliser le style par défaut"
+
+msgid "More formal"
+msgstr "Plus formel"
+
+msgid "More casual"
+msgstr "Plus décontracté"
+
+msgid "More enthusiastic"
+msgstr "Plus enthousiaste"
+
+msgid "More concise"
+msgstr "Plus concis"
+
+msgid "Custom instructions for this post type..."
+msgstr "Instructions personnalisées pour ce type de publication..."
+
+msgid "AI Style Source"
+msgstr "Source du style de l'IA"
+
+msgid "Use my settings below"
+msgstr "Utiliser mes paramètres ci-dessous"
+
+msgid "Learn from existing site content (posts, pages…)"
+msgstr "Apprendre du contenu existant (articles, pages…)"
+
+msgid "run analysis first"
+msgstr "lancer l'analyse d'abord"
+
+msgid "Blend: learn from content + apply my overrides"
+msgstr "Mélange : apprendre du contenu + appliquer mes modifications"
+
+msgid "Analyze Site Content"
+msgstr "Analyser le contenu du site"
+
+msgid "Last analyzed: %s"
+msgstr "Dernière analyse : %s"
+
+msgid "Learned Style Preview"
+msgstr "Aperçu du style appris"
+
+msgid "Tone:"
+msgstr "Ton :"
+
+msgid "Patterns:"
+msgstr "Modèles :"
+
+msgid "Save Style Settings"
+msgstr "Enregistrer les paramètres de style"
+
+msgid "Analyzing..."
+msgstr "Analyse en cours..."
+
+msgid "Last analyzed:"
+msgstr "Dernière analyse :"
+
+msgid "Style analysis complete! Reload the page to see the preview and enable learned/blend modes."
+msgstr "Analyse du style terminée ! Rechargez la page pour voir l'aperçu et activer les modes appris/mélange."
+
+msgid "Analysis failed."
+msgstr "Échec de l'analyse."
+
+msgid "An error occurred."
+msgstr "Une erreur est survenue."
+
+#: AI Providers tab
+msgid "Enable providers and add your API keys. When a provider hits its rate limit, the plugin automatically switches to the next available one."
+msgstr "Activez les fournisseurs et ajoutez vos clés API. Lorsqu'un fournisseur atteint sa limite, le plugin bascule automatiquement vers le suivant."
+
+msgid "Enabled"
+msgstr "Activé"
+
+msgid "Provider"
+msgstr "Fournisseur"
+
+msgid "API Key"
+msgstr "Clé API"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Enter API key..."
+msgstr "Saisir la clé API..."
+
+msgid "No key required"
+msgstr "Aucune clé requise"
+
+msgid "Available"
+msgstr "Disponible"
+
+msgid "No key"
+msgstr "Aucune clé"
+
+msgid "Disabled"
+msgstr "Désactivé"
+
+msgid "Save Providers"
+msgstr "Enregistrer les fournisseurs"
+
+#: AI Provider labels
+msgid "Mock (Development)"
+msgstr "Mock (Développement)"
+
+msgid "Returns placeholder text for testing — no API key needed."
+msgstr "Renvoie un texte de remplacement pour les tests — aucune clé API requise."
+
+msgid "Google Gemini"
+msgstr "Google Gemini"
+
+msgid "Free API key — 15 requests/min, 1 500/day."
+msgstr "Clé API gratuite — 15 requêtes/min, 1 500/jour."
+
+msgid "Groq"
+msgstr "Groq"
+
+msgid "Free API key — 30 requests/min, 6 000/day."
+msgstr "Clé API gratuite — 30 requêtes/min, 6 000/jour."
+
+msgid "Mistral AI"
+msgstr "Mistral AI"
+
+msgid "Free API key — 30 requests/min, 2 000/day."
+msgstr "Clé API gratuite — 30 requêtes/min, 2 000/jour."
+
+msgid "OpenAI"
+msgstr "OpenAI"
+
+msgid "Paid API key required."
+msgstr "Clé API payante requise."
+
+msgid "Anthropic Claude"
+msgstr "Anthropic Claude"
+
+#: Spell Checker tab — diagnostic
+msgid "Spell-Check Engine Status"
+msgstr "État du moteur de correction"
+
+msgid "AI Provider"
+msgstr "Fournisseur IA"
+
+msgid "Spelling, grammar, and punctuation checks"
+msgstr "Vérification de l'orthographe, de la grammaire et de la ponctuation"
+
+msgid "Not configured"
+msgstr "Non configuré"
+
+msgid "Configure a provider"
+msgstr "Configurer un fournisseur"
+
+msgid "PHP pspell"
+msgstr "PHP pspell"
+
+msgid "Used as fallback for basic spelling checks when AI is unavailable"
+msgstr "Utilisé en repli pour la vérification orthographique de base lorsque l'IA n'est pas disponible"
+
+msgid "Not installed"
+msgstr "Non installé"
+
+msgid "Optional fallback — spelling only, no grammar. Removed from PHP 8.4 core (available via PECL)."
+msgstr "Repli facultatif — orthographe uniquement, pas de grammaire. Retiré du cœur de PHP 8.4 (disponible via PECL)."
+
+#. translators: %s: link to AI Providers tab
+msgid "No spell-check engine is available. Please %s with an API key to enable spell checking."
+msgstr "Aucun moteur de correction n'est disponible. Veuillez %s avec une clé API pour activer la correction."
+
+msgid "configure an AI provider"
+msgstr "configurer un fournisseur IA"
+
+#: Spell Checker tab
+msgid "Enable Spell Checker"
+msgstr "Activer le correcteur orthographique"
+
+msgid "Scan Settings"
+msgstr "Paramètres de scan"
+
+msgid "Configure how the spell checker crawls and checks your site content."
+msgstr "Configurez comment le correcteur orthographique parcourt et vérifie le contenu de votre site."
+
+msgid "Scan frequency"
+msgstr "Fréquence de scan"
+
+msgid "Daily"
+msgstr "Quotidien"
+
+msgid "Weekly"
+msgstr "Hebdomadaire"
+
+msgid "Monthly"
+msgstr "Mensuel"
+
+msgid "Manual only"
+msgstr "Manuel uniquement"
+
+msgid "Post types to scan"
+msgstr "Types de publication à scanner"
+
+msgid "If none are selected, all public post types will be scanned."
+msgstr "Si aucun n'est sélectionné, tous les types de publication publics seront scannés."
+
+msgid "Ignored URLs"
+msgstr "URLs ignorées"
+
+msgid "One URL per line. Supports * wildcards."
+msgstr "Une URL par ligne. Supporte les caractères joker *."
+
+msgid "Pages matching these URLs will be skipped during scanning."
+msgstr "Les pages correspondant à ces URLs seront ignorées lors du scan."
+
+msgid "Scan Status"
+msgstr "Statut du scan"
+
+msgid "Scanning page %1$d of %2$d (%3$d%%)"
+msgstr "Scan de la page %1$d sur %2$d (%3$d%%)"
+
+msgid "Last scan: %s"
+msgstr "Dernier scan : %s"
+
+msgid "%d pages scanned"
+msgstr "%d pages scannées"
+
+msgid "Next: %s"
+msgstr "Prochain : %s"
+
+msgid "No scan has been run yet."
+msgstr "Aucun scan n'a encore été lancé."
+
+msgid "Run Scan Now"
+msgstr "Lancer le scan"
+
+msgid "Custom Dictionary"
+msgstr "Dictionnaire personnalisé"
+
+msgid "Words added here will never be flagged as spelling errors. Add words manually below, or via the \"Add to dictionary\" button on the dashboard widget."
+msgstr "Les mots ajoutés ici ne seront jamais signalés comme erreurs d'orthographe. Ajoutez des mots manuellement ci-dessous, ou via le bouton « Ajouter au dictionnaire » dans le widget du tableau de bord."
+
+msgid "Add word"
+msgstr "Ajouter un mot"
+
+msgid "Enter word..."
+msgstr "Saisir un mot..."
+
+msgid "Add"
+msgstr "Ajouter"
+
+msgid "Dictionary words"
+msgstr "Mots du dictionnaire"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "No custom dictionary words yet."
+msgstr "Aucun mot dans le dictionnaire personnalisé."
+
+msgid "Export"
+msgstr "Exporter"
+
+msgid "Import"
+msgstr "Importer"
+
+msgid "Clear all"
+msgstr "Tout effacer"
+
+msgid "Remove all words from the dictionary?"
+msgstr "Supprimer tous les mots du dictionnaire ?"
+
+msgid "Save Spell Checker Settings"
+msgstr "Enregistrer les paramètres du correcteur"
+
+#: Dashboard widget
+msgid "Spelling & Grammar Errors"
+msgstr "Erreurs d'orthographe et de grammaire"
+
+msgid "Scanning..."
+msgstr "Scan en cours..."
+
+msgid "Scanning page %1$d of %2$d (%3$d%)"
+msgstr "Scan de la page %1$d sur %2$d (%3$d%)"
+
+msgid "Scan started..."
+msgstr "Scan lancé..."
+
+msgid "Each page is checked by AI. You can leave this page — the scan continues in the background."
+msgstr "Chaque page est vérifiée par l'IA. Vous pouvez quitter cette page — le scan continue en arrière-plan."
+
+msgid "Scan paused — daily limit reached. Will resume automatically tomorrow."
+msgstr "Scan en pause — limite quotidienne atteinte. Reprendra automatiquement demain."
+
+msgid "Scan cancelled."
+msgstr "Scan annulé."
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Start a new spell check scan?"
+msgstr "Lancer un nouveau scan orthographique ?"
+
+msgid "This will scan %d pages using AI. Up to 200 pages are checked per day — larger scans continue automatically over multiple days."
+msgstr "Cela vérifiera %d pages par IA. Jusqu'à 200 pages sont traitées par jour — au-delà, le scan se poursuit automatiquement les jours suivants."
+
+msgid "No spelling or grammar errors found."
+msgstr "Aucune erreur d'orthographe ou de grammaire trouvée."
+
+msgid "%1$d errors found across %2$d pages"
+msgstr "%1$d erreurs trouvées sur %2$d pages"
+
+msgid "Spell checker database table not found. Please deactivate and reactivate the plugin."
+msgstr "Table de base de données du correcteur introuvable. Veuillez désactiver et réactiver le plugin."
+
+msgid "No scan has been run yet. Click \"Run Scan Now\" to get started."
+msgstr "Aucun scan n'a été lancé. Cliquez sur « Lancer le scan » pour commencer."
+
+msgid "(no title)"
+msgstr "(sans titre)"
+
+msgid "Edit post"
+msgstr "Modifier l'article"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Ignore this error"
+msgstr "Ignorer cette erreur"
+
+msgid "Ignore"
+msgstr "Ignorer"
+
+msgid "Ignore this word everywhere"
+msgstr "Ignorer ce mot partout"
+
+msgid "Add to dictionary"
+msgstr "Ajouter au dictionnaire"
+
+msgid "%d spelling error"
+msgid_plural "%d spelling errors"
+msgstr[0] "%d erreur d'orthographe"
+msgstr[1] "%d erreurs d'orthographe"
+
+msgid "... and %d more errors"
+msgstr "... et %d erreurs de plus"
+
+msgid "View all errors in settings"
+msgstr "Voir toutes les erreurs dans les paramètres"
+
+msgid "grammar"
+msgstr "grammaire"
+
+msgid "punctuation"
+msgstr "ponctuation"
+
+msgid "spelling"
+msgstr "orthographe"
+
+msgid "Once Monthly"
+msgstr "Une fois par mois"
+
+msgid "Scan started."
+msgstr "Scan lancé."
+
+#: Writing assistant JS strings
+msgid "Generate"
+msgstr "Générer"
+
+msgid "Improve"
+msgstr "Améliorer"
+
+msgid "Retry"
+msgstr "Réessayer"
+
+msgid "Accept"
+msgstr "Accepter"
+
+msgid "Clear"
+msgstr "Effacer"
+
+msgid "Shorter"
+msgstr "Raccourcir"
+
+msgid "Longer"
+msgstr "Allonger"
+
+msgid "Guidance..."
+msgstr "Instructions..."
+
+msgid "Generating..."
+msgstr "Génération en cours..."
+
+msgid "An error occurred. Please try again."
+msgstr "Une erreur est survenue. Veuillez réessayer."
+
+msgid "No AI provider available. Check your settings."
+msgstr "Aucun fournisseur IA disponible. Vérifiez vos paramètres."
+
+msgid "This field needs content before it can be improved."
+msgstr "Ce champ a besoin de contenu avant de pouvoir être amélioré."
+
+msgid "Request timed out. Please try again."
+msgstr "La requête a expiré. Veuillez réessayer."
+
+msgid "Network error. Check your connection and try again."
+msgstr "Erreur réseau. Vérifiez votre connexion et réessayez."
+
+msgid "Suggestion:"
+msgstr "Suggestion :"
+
+#: Error/security strings
+msgid "Security check failed. Please refresh the page."
+msgstr "Échec de la vérification de sécurité. Veuillez rafraîchir la page."
+
+msgid "Security check failed."
+msgstr "Échec de la vérification de sécurité."
+
+msgid "You do not have permission to use this feature."
+msgstr "Vous n'avez pas la permission d'utiliser cette fonctionnalité."
+
+msgid "Missing required parameters."
+msgstr "Paramètres requis manquants."
+
+msgid "Missing error ID."
+msgstr "Identifiant d'erreur manquant."
+
+msgid "Missing word."
+msgstr "Mot manquant."
+
+msgid "You do not have permission to edit this post."
+msgstr "Vous n'avez pas la permission de modifier cet article."
+
+msgid "Permission denied."
+msgstr "Permission refusée."
+
+msgid "No AI provider is currently available. All providers are either disabled, missing API keys, or rate-limited. Please check your settings or try again later."
+msgstr "Aucun fournisseur IA n'est actuellement disponible. Tous les fournisseurs sont soit désactivés, sans clé API, ou limités. Veuillez vérifier vos paramètres ou réessayer plus tard."
+
+#: Onboarding
+msgid "Complete your Site Profile so the AI can match your brand voice."
+msgstr "Complétez votre profil de site pour que l'IA s'adapte à votre ton."
+
+msgid "Set up now"
+msgstr "Configurer"
+
+msgid "Dismiss"
+msgstr "Fermer"
+
+#: Usage tab
+msgid "Provider Status"
+msgstr "Statut des fournisseurs"
+
+msgid "Real-time status and rate limit information for each AI provider."
+msgstr "Statut en temps réel et informations sur les limites de chaque fournisseur IA."
+
+msgid "Calls Today"
+msgstr "Appels aujourd'hui"
+
+msgid "Daily Limit"
+msgstr "Limite quotidienne"
+
+msgid "Requests/min"
+msgstr "Requêtes/min"
+
+msgid "Last Call"
+msgstr "Dernier appel"
+
+msgid "Rate limited"
+msgstr "Limité"
+
+msgid "Unavailable"
+msgstr "Indisponible"
+
+msgid "%ds ago"
+msgstr "il y a %ds"
+
+msgid "%dm ago"
+msgstr "il y a %dm"
+
+msgid "%dh ago"
+msgstr "il y a %dh"
+
+msgid "Usage Summary"
+msgstr "Résumé d'utilisation"
+
+msgid "Total API calls today: %d"
+msgstr "Total des appels API aujourd'hui : %d"
+
+#: Prompting tips
+msgid "Prompting tips"
+msgstr "Conseils de prompting"
+
+msgid "<strong>Be specific</strong> — Describe the tone, audience, and length you want. \"Professional 2-paragraph summary\" beats \"write something.\""
+msgstr "<strong>Soyez précis</strong> — Décrivez le ton, le public et la longueur souhaités. « Résumé professionnel en 2 paragraphes » vaut mieux que « écris quelque chose »."
+
+msgid "<strong>Give context</strong> — Mention what the content is for: blog post, product description, landing page, email…"
+msgstr "<strong>Donnez du contexte</strong> — Précisez l'usage du contenu : article de blog, fiche produit, page d'accueil, e-mail…"
+
+msgid "<strong>Set the tone</strong> — Use words like \"casual,\" \"formal,\" \"friendly,\" \"persuasive,\" or \"technical.\""
+msgstr "<strong>Définissez le ton</strong> — Utilisez des mots comme « décontracté », « formel », « convivial », « persuasif » ou « technique »."
+
+msgid "<strong>Request a structure</strong> — Ask for short sentences, key points, a question-and-answer format, or a specific layout."
+msgstr "<strong>Demandez une structure</strong> — Demandez des phrases courtes, des points clés, un format questions-réponses ou une mise en page précise."
+
+msgid "<strong>Iterate</strong> — Not quite right? Accept the suggestion, tweak your guidance, then hit Improve to refine it further."
+msgstr "<strong>Itérez</strong> — Pas tout à fait ça ? Acceptez la suggestion, ajustez vos instructions, puis cliquez sur Améliorer pour affiner."
+
+msgid "Examples:"
+msgstr "Exemples :"
+
+msgid "\"Friendly 3-sentence product description for parents of toddlers\""
+msgstr "« Description produit conviviale en 3 phrases pour des parents de jeunes enfants »"
+
+msgid "\"Professional blog intro about sustainable architecture, max 100 words\""
+msgstr "« Intro de blog professionnelle sur l'architecture durable, 100 mots max »"
+
+msgid "\"Casual bulleted list of 5 benefits of our loyalty program\""
+msgstr "« Liste à puces décontractée de 5 avantages de notre programme de fidélité »"
+
+#: PHP version check
+msgid "9W AI Writing Assistant requires PHP 8.0 or higher. Your server is running PHP "
+msgstr "9W Assistant d'écriture IA nécessite PHP 8.0 ou supérieur. Votre serveur utilise PHP "
+

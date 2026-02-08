@@ -1,0 +1,14 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Dev
+node_modules/
+*.log
+
+# Note: vendor/ is committed (contains bundled PUC library, not managed by Composer)

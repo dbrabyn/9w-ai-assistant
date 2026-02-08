@@ -1,0 +1,1318 @@
+/**
+* 9W AI Writing Assistant — Admin Styles
+*/
+
+/* ═══════════════════════════════════════════
+	Settings page
+	═══════════════════════════════════════════ */
+
+.nwai-settings .nwai-tabs {
+	margin-bottom: 20px;
+}
+
+.nwai-settings .nwai-section {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 20px 24px;
+	margin-bottom: 20px;
+}
+
+.nwai-settings .nwai-section h2 {
+	margin-top: 0;
+	padding-top: 0;
+	border-bottom: 1px solid #eee;
+	padding-bottom: 10px;
+}
+
+.nwai-settings .nwai-section > .description {
+	margin-bottom: 16px;
+}
+
+.nwai-radio-label {
+	display: inline-block;
+	margin: 4px 0;
+}
+
+.nwai-other-input {
+	margin-top: 8px;
+	display: block;
+}
+
+/* Range sliders (Writing Style tab) */
+.nwai-slider-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	max-width: 500px;
+}
+
+.nwai-slider-label-low,
+.nwai-slider-label-high {
+	font-size: 12px;
+	color: #50575e;
+	white-space: nowrap;
+	min-width: 60px;
+}
+
+.nwai-slider-label-low {
+	text-align: right;
+}
+
+.nwai-slider-label-high {
+	text-align: left;
+}
+
+.nwai-range-slider {
+	flex: 1 1 auto;
+	min-width: 120px;
+	cursor: pointer;
+	accent-color: #2271b1;
+}
+
+.nwai-slider-value {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: #f0f0f1;
+	border-radius: 10px;
+	padding: 2px 8px;
+	font-weight: 600;
+	font-size: 12px;
+	color: #50575e;
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+/* Disabled labels */
+.nwai-disabled-label {
+	opacity: 0.5;
+}
+
+/* Style Analyzer section */
+.nwai-analyze-section {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.nwai-analyze-status {
+	font-size: 13px;
+	color: #50575e;
+}
+
+/* Learned style preview */
+.nwai-learned-preview {
+	margin-top: 16px;
+	padding: 12px;
+	background: #f0f6fc;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.nwai-learned-preview h3 {
+	margin-block: 0 8px;
+	font-size: 14px;
+}
+
+.nwai-learned-lang {
+	margin-bottom: 12px;
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+}
+
+.nwai-learned-lang:last-child {
+	margin-bottom: 0;
+}
+
+.nwai-style-preview-text {
+	margin: 8px 0;
+	padding: 10px 16px;
+	border-left: 3px solid #2271b1;
+	background: #fff;
+	font-style: italic;
+	color: #1d2327;
+}
+
+.nwai-learned-lang p {
+	margin: 4px 0;
+	font-size: 13px;
+}
+
+/* Providers table */
+.nwai-providers-table {
+	border-collapse: collapse;
+}
+
+.nwai-providers-table th,
+.nwai-providers-table td {
+	padding: 6px 10px;
+	vertical-align: middle;
+}
+
+.nwai-providers-table td .description {
+	margin-top: 4px;
+	font-size: 12px;
+}
+
+/* Status badges */
+.nwai-status {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 12px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.nwai-status-ok {
+	background: #d4edda;
+	color: #155724;
+}
+
+.nwai-status-warn {
+	background: #fff3cd;
+	color: #856404;
+}
+
+.nwai-status-off {
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+/* ═══════════════════════════════════════════
+	Writing Assistant — Compact Trigger + Panel
+	═══════════════════════════════════════════ */
+
+/* Flex row: [input/textarea] [trigger button]
+	Above 768px: inline side-by-side.
+	Below 768px: trigger wraps below the input. */
+
+.nwai-input-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+}
+
+/* The original input/textarea fills available space. */
+.nwai-input-row > input[type="text"],
+.nwai-input-row > textarea {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* Compact sparkle trigger button */
+.nwai-trigger {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: none;
+	border-radius: 8px;
+	background: linear-gradient(90deg, #ffaa40, #9c40ff, #ffaa40);
+	background-size: 300% 100%;
+	animation: nwai-gradient-sweep 4s linear infinite;
+	color: #fff;
+	cursor: pointer;
+	transition: box-shadow 0.3s ease;
+	box-shadow: 0 1px 4px rgba(156, 64, 255, 0.25);
+}
+
+.nwai-trigger:hover {
+	box-shadow: 0 2px 12px rgba(156, 64, 255, 0.4);
+}
+
+.nwai-trigger.nwai-trigger-active {
+	animation: none;
+	background: linear-gradient(135deg, #9c40ff, #7b2ff2);
+	box-shadow: 0 2px 14px rgba(156, 64, 255, 0.45);
+}
+
+.nwai-trigger svg {
+	display: block;
+	flex-shrink: 0;
+}
+
+/* Align trigger vertically with single-line text inputs. */
+.nwai-input-row > input[type="text"] + .nwai-trigger {
+	/* Match typical WP admin input height (30-32px). */
+	align-self: start;
+}
+
+/* For textareas, keep trigger at top-right. */
+.nwai-input-row > textarea + .nwai-trigger {
+	align-self: flex-start;
+	/* margin-top: 2px; */
+}
+
+/* Below 768px: trigger wraps under the input. */
+@media (max-width: 767px) {
+	.nwai-input-row {
+		flex-wrap: wrap;
+	}
+
+	.nwai-input-row > input[type="text"],
+	.nwai-input-row > textarea {
+		flex: 1 1 100%;
+	}
+
+	.nwai-trigger {
+		margin-top: 4px;
+	}
+}
+
+/* ─── ACF compatibility ─── */
+
+/* ACF field instructions: ensure they get their own row when
+	they appear as siblings inside .acf-input alongside our
+	.nwai-input-row wrapper. */
+.acf-input > .nwai-input-row + .description,
+.acf-input > .nwai-input-row + p.description,
+.acf-input > .nwai-wrapper + .description,
+.acf-input > .nwai-wrapper + p.description {
+	flex-basis: 100%;
+	width: 100%;
+	margin-top: 4px;
+}
+
+/* ACF left-aligned labels: the .acf-input column already has
+	its width set by ACF. Our flex row inherits that width
+	naturally. No override needed — just prevent overflow. */
+.acf-fields.-left .nwai-input-row {
+	max-width: 100%;
+}
+
+/* ACF top-aligned labels (default): no special handling. */
+
+/* ─── Expandable panel ─── */
+
+.nwai-wrapper {
+	/* Panel wrapper sits below the input row. */
+}
+
+.nwai-panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	margin-top: 6px;
+	background: #fff;
+	transition:
+		grid-template-rows 0.25s ease,
+		opacity 0.2s ease;
+	overflow: hidden;
+}
+
+.nwai-panel > .nwai-panel-inner {
+	overflow: hidden;
+}
+
+.nwai-panel.nwai-panel-open {
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+.nwai-panel-inner {
+	padding: 8px;
+}
+
+/* Guidance input */
+.nwai-guidance-row {
+	margin-bottom: 4px;
+}
+
+.nwai-guidance-label-row {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	margin-bottom: 2px;
+	margin-left: 2px;
+}
+
+.nwai-guidance-row label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+/* Tips toggle */
+.nwai-tips-toggle {
+	background: none;
+	border: none;
+	padding: 0;
+	font-size: 11px;
+	color: #787c82;
+	cursor: pointer;
+	transition: color 0.15s ease;
+	margin-left: auto;
+}
+
+.nwai-tips-toggle:hover,
+.nwai-tips-toggle.nwai-tips-open {
+	color: #2271b1;
+}
+
+/* Shared floating tips panel */
+.nwai-tips-panel {
+	display: none;
+	position: absolute;
+	z-index: 100100;
+	width: 320px;
+}
+
+.nwai-tips-panel.nwai-tips-visible {
+	display: block;
+}
+
+.nwai-tips-panel-inner {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #2271b1;
+	border-radius: 2px;
+	padding: 10px 14px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.nwai-tips-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.nwai-tips-list li {
+	font-size: 12px;
+	line-height: 1.5;
+	color: #1d2327;
+	margin-bottom: 4px;
+}
+
+.nwai-tips-list li:last-child {
+	margin-bottom: 0;
+}
+
+.nwai-tips-examples {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid #dcdcde;
+}
+
+.nwai-tips-examples-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #1d2327;
+	display: block;
+	margin-bottom: 4px;
+}
+
+.nwai-tips-examples-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.nwai-tips-examples-list li {
+	font-size: 12px;
+	line-height: 1.5;
+	color: #50575e;
+	font-style: italic;
+	margin-bottom: 2px;
+}
+
+.nwai-guidance-input {
+	width: 100%;
+	padding: 8px 10px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	font-size: 13px;
+	box-sizing: border-box;
+	resize: vertical;
+	min-height: 36px;
+}
+
+.nwai-guidance-input:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: none;
+}
+
+/* Action buttons row */
+.nwai-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-bottom: 6px;
+}
+
+/* Buttons — shared base */
+.nwai-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 6px 14px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #f6f7f7;
+	color: #1d2327;
+	font-size: 13px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.nwai-btn svg {
+	flex-shrink: 0;
+	display: block;
+}
+
+.nwai-btn:hover {
+	background: #eef0f2;
+	border-color: #8c8f94;
+	color: #1d2327;
+}
+
+.nwai-btn:active {
+	background: #dcdcde;
+}
+
+.nwai-btn-primary {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+}
+
+.nwai-btn-primary:hover {
+	background: #135e96;
+	border-color: #135e96;
+	color: #fff;
+}
+
+.nwai-btn-success {
+	background: #00a32a;
+	border-color: #00a32a;
+	color: #fff;
+}
+
+.nwai-btn-success:hover {
+	background: #008a20;
+	border-color: #008a20;
+	color: #fff;
+}
+
+.nwai-btn:disabled,
+.nwai-btn.nwai-btn-disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+/* Language toggle */
+.nwai-lang-toggle {
+	display: inline-flex;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.nwai-lang-btn {
+	padding: 5px 10px;
+	border: none;
+	background: #f6f7f7;
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.nwai-lang-btn:not(:last-child) {
+	border-right: 1px solid #c3c4c7;
+}
+
+.nwai-lang-btn.nwai-lang-active {
+	background: #2271b1;
+	color: #fff;
+}
+
+.nwai-lang-btn:hover:not(.nwai-lang-active) {
+	background: #eef0f2;
+}
+
+/* Suggestion output */
+.nwai-suggestion {
+	display: none;
+	margin-top: 12px;
+}
+
+.nwai-suggestion.nwai-has-suggestion {
+	display: block;
+	animation: nwai-fade-up 0.3s ease-out;
+}
+
+.nwai-suggestion-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #1d2327;
+	margin-bottom: 6px;
+}
+
+.nwai-suggestion-text {
+	padding: 10px 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #f0f6fc;
+	font-size: 13px;
+	line-height: 1.6;
+	color: #1d2327;
+	min-height: 40px;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+.nwai-suggestion-text[contenteditable="true"] {
+	background: #fff;
+	border-color: #2271b1;
+	outline: none;
+}
+
+/* Suggestion action buttons */
+.nwai-suggestion-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-top: 10px;
+}
+
+/* Loading state */
+.nwai-loading {
+	display: none;
+	align-items: center;
+	gap: 8px;
+	padding: 12px;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.nwai-loading.nwai-is-loading {
+	display: flex;
+}
+
+.nwai-loading .nwai-loading-dots {
+	display: inline-flex;
+	gap: 3px;
+}
+
+.nwai-loading .nwai-loading-dots span {
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: #50575e;
+	animation: nwai-pulse 1.2s ease-in-out infinite;
+}
+
+.nwai-loading .nwai-loading-dots span:nth-child(2) {
+	animation-delay: 0.2s;
+}
+
+.nwai-loading .nwai-loading-dots span:nth-child(3) {
+	animation-delay: 0.4s;
+}
+
+.nwai-spinner {
+	width: 18px;
+	height: 18px;
+	border: 2px solid #c3c4c7;
+	border-top-color: #2271b1;
+	border-radius: 50%;
+	animation: nwai-spin 0.7s linear infinite;
+	flex-shrink: 0;
+}
+
+@keyframes nwai-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes nwai-fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes nwai-shake {
+	0% {
+		opacity: 0;
+		transform: translateX(-4px);
+	}
+	40% {
+		transform: translateX(3px);
+	}
+	70% {
+		transform: translateX(-2px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes nwai-pulse {
+	0%,
+	100% {
+		opacity: 0.4;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+@keyframes nwai-gradient-sweep {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+@keyframes nwai-sparkle-color {
+	0%,
+	100% {
+		color: #ffaa40;
+	}
+	50% {
+		color: #9c40ff;
+	}
+}
+
+/* Error state */
+.nwai-error {
+	display: none;
+	padding: 10px 12px;
+	background: #fcf0f1;
+	border: 1px solid #d63638;
+	border-radius: 4px;
+	color: #8a1114;
+	font-size: 13px;
+	margin-top: 16px;
+}
+
+.nwai-error.nwai-has-error {
+	display: block;
+	animation: nwai-shake 0.3s ease-out;
+}
+
+/* Provider info badge */
+.nwai-provider-badge {
+	display: inline-block;
+	font-size: 11px;
+	color: #787c82;
+	margin-top: 6px;
+}
+
+/* ═══════════════════════════════════════════
+	WYSIWYG / TinyMCE AI trigger + panel
+	═══════════════════════════════════════════ */
+
+/* Toolbar trigger button — positioned at the right of the toolbar row. */
+.nwai-wysiwyg-trigger {
+	position: absolute;
+	top: 0;
+	right: 0;
+	height: 30px;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 10px;
+	border: none;
+	border-radius: 8px;
+	background: linear-gradient(90deg, #ffaa40, #9c40ff, #ffaa40);
+	background-size: 300% 100%;
+	animation: nwai-gradient-sweep 4s linear infinite;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: box-shadow 0.3s ease;
+	z-index: 10;
+	line-height: 1.4;
+	box-shadow: 0 1px 4px rgba(156, 64, 255, 0.25);
+}
+
+.nwai-wysiwyg-trigger:hover {
+	box-shadow: 0 2px 12px rgba(156, 64, 255, 0.4);
+}
+
+.nwai-wysiwyg-trigger.nwai-trigger-active {
+	animation: none;
+	background: linear-gradient(135deg, #9c40ff, #7b2ff2);
+	box-shadow: 0 2px 14px rgba(156, 64, 255, 0.45);
+}
+
+.nwai-wysiwyg-trigger svg {
+	display: block;
+	flex-shrink: 0;
+}
+
+.nwai-wysiwyg-trigger-label {
+	font-size: 12px;
+}
+
+/* WYSIWYG panel wrapper — shown below the editor. */
+.nwai-wysiwyg-wrapper .nwai-panel {
+	margin-top: 0;
+	border-top: none;
+	border-radius: 0 0 4px 4px;
+}
+
+/* ═══════════════════════════════════════════
+	Spell Checker — Enable toggle & disabled state
+	═══════════════════════════════════════════ */
+
+.nwai-toggle-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.nwai-disabled-section {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════
+	Spell Checker — Diagnostic Notice
+	═══════════════════════════════════════════ */
+
+.nwai-spell-diagnostic {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #2271b1;
+	padding: 12px 16px;
+	margin: 16px 0;
+	border-radius: 2px;
+}
+
+.nwai-spell-diagnostic h3 {
+	margin: 0 0 8px;
+	font-size: 13px;
+}
+
+.nwai-spell-diagnostic-table {
+	border-collapse: collapse;
+	width: auto;
+}
+
+.nwai-spell-diagnostic-table td {
+	padding: 4px 12px 4px 0;
+	vertical-align: middle;
+	font-size: 13px;
+}
+
+.nwai-spell-diagnostic-table td:first-child {
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.nwai-spell-diagnostic-table .description {
+	margin-left: 8px;
+	font-style: normal;
+}
+
+.nwai-spell-diagnostic-warning {
+	margin: 10px 0 0;
+}
+
+/* ═══════════════════════════════════════════
+	Spell Checker — Dashboard Widget
+	═══════════════════════════════════════════ */
+
+.nwai-spell-header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-bottom: 12px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #eee;
+}
+
+.nwai-spell-status {
+	font-size: 12px;
+	color: #50575e;
+}
+
+.nwai-spell-scanning {
+	color: #d63638;
+	font-weight: 600;
+}
+
+.nwai-spell-summary {
+	margin: 0 0 12px;
+}
+
+.nwai-spell-page {
+	margin-bottom: 14px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.nwai-spell-page:last-child {
+	border-bottom: none;
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
+
+.nwai-spell-page-header {
+	margin-bottom: 6px;
+	font-size: 13px;
+}
+
+.nwai-spell-count {
+	color: #787c82;
+	font-weight: 400;
+}
+
+.nwai-spell-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.nwai-spell-item {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px 8px;
+	padding: 4px 0;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.nwai-spell-original {
+	text-decoration: line-through;
+	color: #d63638;
+}
+
+.nwai-spell-suggestion {
+	color: #00a32a;
+	font-weight: 500;
+}
+
+.nwai-spell-type {
+	font-size: 11px;
+	color: #787c82;
+}
+
+.nwai-spell-actions {
+	display: inline-flex;
+	gap: 6px;
+	margin-left: auto;
+}
+
+.nwai-spell-actions a,
+.nwai-spell-actions button {
+	font-size: 12px;
+	color: #2271b1;
+	text-decoration: none;
+	background: none;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+}
+
+.nwai-spell-actions a:hover,
+.nwai-spell-actions button:hover {
+	color: #135e96;
+	text-decoration: underline;
+}
+
+.nwai-spell-actions button:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.nwai-spell-more {
+	margin: 4px 0 0;
+	font-size: 12px;
+}
+
+.nwai-spell-view-all {
+	margin-top: 12px;
+	padding-top: 10px;
+	border-top: 1px solid #eee;
+	font-size: 13px;
+}
+
+/* Admin bar spelling alert */
+#wpadminbar .nwai-adminbar-spelling .ab-icon.dashicons {
+	font-family: dashicons;
+	font-size: 20px;
+	line-height: 1;
+	width: 20px;
+	height: 20px;
+	margin-right: 4px;
+}
+
+#wpadminbar .nwai-adminbar-spelling .ab-icon.dashicons::before {
+	content: "\f210";
+}
+
+#wpadminbar .nwai-adminbar-spelling > .ab-item {
+	color: #f0b849 !important;
+}
+
+#wpadminbar .nwai-adminbar-spelling > .ab-item:hover {
+	color: #fff !important;
+}
+
+/* Dictionary add-word row */
+.nwai-dict-add-row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+/* Dictionary import/export row */
+.nwai-dict-io-row {
+	display: flex;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+/* Dictionary word chips on settings page */
+.nwai-dictionary-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.nwai-dictionary-word {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 10px;
+	background: #f0f0f1;
+	border: 1px solid #c3c4c7;
+	border-radius: 12px;
+	font-size: 13px;
+}
+
+.nwai-dictionary-word .description {
+	font-size: 11px;
+	color: #787c82;
+}
+
+.nwai-dict-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	margin-left: 2px;
+	border: none;
+	border-radius: 50%;
+	background: transparent;
+	color: #787c82;
+	font-size: 14px;
+	line-height: 1;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.nwai-dict-remove:hover {
+	background: #d63638;
+	color: #fff;
+}
+
+.nwai-dict-clear-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	background: transparent;
+	border: 1px dashed #c3c4c7;
+	border-radius: 12px;
+	font-size: 13px;
+	color: #787c82;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.nwai-dict-clear-btn:hover {
+	border-color: #d63638;
+	color: #d63638;
+}
+
+/* Scan progress bar */
+.nwai-spell-progress-wrap {
+	flex: 1 1 100%;
+	margin-bottom: 6px;
+}
+
+.nwai-spell-progress-bar {
+	height: 6px;
+	background: #f0f0f1;
+	border-radius: 3px;
+	margin-top: 6px;
+	overflow: hidden;
+}
+
+.nwai-spell-progress-fill {
+	height: 100%;
+	background: #2271b1;
+	border-radius: 3px;
+	transition: width 0.5s ease;
+}
+
+.nwai-spell-hint {
+	display: block;
+	margin-top: 6px;
+	font-size: 12px;
+	color: #787c82;
+	font-style: italic;
+}
+
+.nwai-spell-paused {
+	color: #996800;
+}
+
+.nwai-spell-cancel-scan {
+	white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════
+	Accept flash highlight
+	═══════════════════════════════════════════ */
+
+@keyframes nwai-accept-flash {
+	0% {
+		background-color: #d4edda;
+	}
+	100% {
+		background-color: transparent;
+	}
+}
+
+.nwai-accepted {
+	animation: nwai-accept-flash 1.5s ease-out forwards;
+}
+
+/* ═══════════════════════════════════════════
+	Onboarding notice
+	═══════════════════════════════════════════ */
+
+.nwai-onboarding-notice {
+	/* background: #f0f0f1;
+	border: none;
+	border-left: 3px solid #c3c4c7;
+	padding: 0;
+	margin: 5px 0 15px;
+	box-shadow: none; */
+}
+
+.nwai-onboarding-notice p {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.nwai-onboarding-notice strong {
+	color: #1d2327;
+}
+
+.nwai-onboarding-notice a {
+	color: #2271b1;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.nwai-onboarding-notice a:hover {
+	text-decoration: underline;
+}
+
+.nwai-onboarding-notice .nwai-dismiss-onboarding {
+	margin-left: auto;
+	background: none;
+	border: none;
+	color: #787c82;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 2px;
+}
+
+.nwai-onboarding-notice .nwai-dismiss-onboarding:hover {
+	color: #1d2327;
+}
+
+/* ═══════════════════════════════════════════
+	Site Profile completion badge (in tab)
+	═══════════════════════════════════════════ */
+
+.nwai-completion-badge {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	padding: 2px 6px;
+	border-radius: 8px;
+	margin-left: 5px;
+	vertical-align: middle;
+	color: #fff;
+}
+
+.nwai-badge-low {
+	background: #d63638;
+}
+.nwai-badge-mid {
+	background: #dba617;
+}
+.nwai-badge-high {
+	background: #00a32a;
+}
+
+/* ═══════════════════════════════════════════
+   Bulk Repeater Fill
+   ═══════════════════════════════════════════ */
+
+.nwai-bulk-trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 14px;
+	border: none;
+	border-radius: 8px;
+	background: linear-gradient(90deg, #ffaa40, #9c40ff, #ffaa40);
+	background-size: 300% 100%;
+	animation: nwai-gradient-sweep 4s linear infinite;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: box-shadow 0.3s ease;
+	box-shadow: 0 1px 4px rgba(156, 64, 255, 0.25);
+	margin-left: 8px;
+	height: 30px;
+	line-height: 1.4;
+	vertical-align: middle;
+}
+
+.nwai-bulk-trigger:hover {
+	box-shadow: 0 2px 12px rgba(156, 64, 255, 0.4);
+}
+
+.nwai-bulk-trigger:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+	animation: none;
+	background: #9e9e9e;
+	box-shadow: none;
+}
+
+.nwai-bulk-trigger svg {
+	display: block;
+	flex-shrink: 0;
+}
+
+.nwai-bulk-trigger.nwai-trigger-active {
+	animation: none;
+	background: linear-gradient(135deg, #9c40ff, #7b2ff2);
+	box-shadow: 0 2px 12px rgba(156, 64, 255, 0.5);
+}
+
+/* Bulk panel wrapper */
+.nwai-bulk-wrapper {
+	margin-top: 8px;
+}
+
+/* Bulk info line */
+.nwai-bulk-info {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-bottom: 8px;
+	font-size: 13px;
+	color: #50575e;
+}
+
+.nwai-bulk-row-count {
+	font-weight: 600;
+	color: #1d2327;
+}
+
+/* Bulk preview */
+.nwai-bulk-preview {
+	display: none;
+	margin-top: 12px;
+}
+
+.nwai-bulk-preview.nwai-has-suggestion {
+	display: block;
+	animation: nwai-fade-up 0.3s ease-out;
+}
+
+.nwai-bulk-preview-content {
+	max-height: 400px;
+	overflow-y: auto;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #f0f6fc;
+	margin-top: 6px;
+	margin-bottom: 10px;
+}
+
+.nwai-bulk-preview-row {
+	padding: 10px 12px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.nwai-bulk-preview-row:last-child {
+	border-bottom: none;
+}
+
+.nwai-bulk-preview-row-header {
+	font-size: 12px;
+	font-weight: 600;
+	color: #2271b1;
+	margin-bottom: 4px;
+}
+
+.nwai-bulk-preview-field {
+	display: flex;
+	gap: 6px;
+	font-size: 13px;
+	line-height: 1.5;
+	margin-bottom: 2px;
+}
+
+.nwai-bulk-preview-label {
+	font-weight: 500;
+	color: #1d2327;
+	flex-shrink: 0;
+}
+
+.nwai-bulk-preview-value {
+	color: #50575e;
+}

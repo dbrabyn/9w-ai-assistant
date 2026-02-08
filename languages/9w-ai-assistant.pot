@@ -1,0 +1,721 @@
+# Copyright (C) 2026 David Brabyn - 9W
+# This file is distributed under the same license as the 9W AI Writing Assistant plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: 9W AI Writing Assistant 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/9w-ai-assistant\n"
+"POT-Creation-Date: 2026-02-06 00:00:00+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Generator: WordPress\n"
+"X-Domain: 9w-ai-assistant\n"
+
+#: Plugin headers
+msgid "9W AI Writing Assistant"
+msgstr ""
+
+msgid "9W AI Assistant"
+msgstr ""
+
+msgid "AI Assistant"
+msgstr ""
+
+#: Admin tabs
+msgid "Site Profile"
+msgstr ""
+
+msgid "Writing Style"
+msgstr ""
+
+msgid "AI Providers"
+msgstr ""
+
+msgid "Spell Checker"
+msgstr ""
+
+msgid "Usage & Stats"
+msgstr ""
+
+#: Site Profile tab
+msgid "About Your Site"
+msgstr ""
+
+msgid "These answers help the AI understand your website and write content that fits naturally."
+msgstr ""
+
+msgid "What does your site/organization do?"
+msgstr ""
+
+msgid "e.g. We run a commercial gym offering group fitness classes, personal training, and nutrition coaching."
+msgstr ""
+
+msgid "Website type"
+msgstr ""
+
+msgid "Business / services"
+msgstr ""
+
+msgid "E-commerce / shop"
+msgstr ""
+
+msgid "Blog / magazine"
+msgstr ""
+
+msgid "Portfolio / agency"
+msgstr ""
+
+msgid "Non-profit / association"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "Specify..."
+msgstr ""
+
+msgid "Industry"
+msgstr ""
+
+msgid "Geographic focus"
+msgstr ""
+
+msgid "Your Audience"
+msgstr ""
+
+msgid "Who is your primary audience?"
+msgstr ""
+
+msgid "Audience expertise level"
+msgstr ""
+
+msgid "Beginners — explain everything"
+msgstr ""
+
+msgid "Knowledgeable — use domain terminology freely"
+msgstr ""
+
+msgid "Expert / professional — assume deep knowledge"
+msgstr ""
+
+msgid "How should the site address readers?"
+msgstr ""
+
+msgid "Formal — e.g. \"vous\" in French, formal \"you\" in English"
+msgstr ""
+
+msgid "Informal — e.g. \"tu\" in French, casual \"you\" in English"
+msgstr ""
+
+msgid "Third person / impersonal — avoids direct address"
+msgstr ""
+
+msgid "Glossary"
+msgstr ""
+
+msgid "Key terms the AI should use naturally"
+msgstr ""
+
+msgid "One term per line..."
+msgstr ""
+
+msgid "One term per line. Example: dénivelé positif (D+)"
+msgstr ""
+
+msgid "Terms to avoid"
+msgstr ""
+
+msgid "Clichés, competitor names, or phrases you never want the AI to use."
+msgstr ""
+
+msgid "Save Profile"
+msgstr ""
+
+msgid "Profile %d%% complete"
+msgstr ""
+
+#: Writing Style tab
+msgid "Tone & Voice of Generated Text"
+msgstr ""
+
+msgid "Formality"
+msgstr ""
+
+msgid "Casual"
+msgstr ""
+
+msgid "Formal"
+msgstr ""
+
+msgid "Enthusiasm"
+msgstr ""
+
+msgid "Neutral"
+msgstr ""
+
+msgid "Very enthusiastic"
+msgstr ""
+
+msgid "Complexity"
+msgstr ""
+
+msgid "Simple"
+msgstr ""
+
+msgid "Sophisticated"
+msgstr ""
+
+msgid "Sentence length"
+msgstr ""
+
+msgid "Short"
+msgstr ""
+
+msgid "Long"
+msgstr ""
+
+msgid "Emoji usage"
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "Sparingly"
+msgstr ""
+
+msgid "Freely"
+msgstr ""
+
+msgid "Exclamation marks"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "Rarely"
+msgstr ""
+
+msgid "Per Post Type Style (optional)"
+msgstr ""
+
+msgid "Use default style"
+msgstr ""
+
+msgid "More formal"
+msgstr ""
+
+msgid "More casual"
+msgstr ""
+
+msgid "More enthusiastic"
+msgstr ""
+
+msgid "More concise"
+msgstr ""
+
+msgid "Custom instructions for this post type..."
+msgstr ""
+
+msgid "AI Style Source"
+msgstr ""
+
+msgid "Use my settings below"
+msgstr ""
+
+msgid "Learn from existing site content (posts, pages…)"
+msgstr ""
+
+msgid "run analysis first"
+msgstr ""
+
+msgid "Blend: learn from content + apply my overrides"
+msgstr ""
+
+msgid "Analyze Site Content"
+msgstr ""
+
+msgid "Last analyzed: %s"
+msgstr ""
+
+msgid "Learned Style Preview"
+msgstr ""
+
+msgid "Tone:"
+msgstr ""
+
+msgid "Patterns:"
+msgstr ""
+
+msgid "Save Style Settings"
+msgstr ""
+
+msgid "Analyzing..."
+msgstr ""
+
+msgid "Last analyzed:"
+msgstr ""
+
+msgid "Style analysis complete! Reload the page to see the preview and enable learned/blend modes."
+msgstr ""
+
+msgid "Analysis failed."
+msgstr ""
+
+msgid "An error occurred."
+msgstr ""
+
+#: AI Providers tab
+msgid "Enable providers and add your API keys. When a provider hits its rate limit, the plugin automatically switches to the next available one."
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Provider"
+msgstr ""
+
+msgid "API Key"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Enter API key..."
+msgstr ""
+
+msgid "No key required"
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "No key"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Save Providers"
+msgstr ""
+
+#: AI Provider labels
+msgid "Mock (Development)"
+msgstr ""
+
+msgid "Returns placeholder text for testing — no API key needed."
+msgstr ""
+
+msgid "Google Gemini"
+msgstr ""
+
+msgid "Free API key — 15 requests/min, 1 500/day."
+msgstr ""
+
+msgid "Groq"
+msgstr ""
+
+msgid "Free API key — 30 requests/min, 6 000/day."
+msgstr ""
+
+msgid "Mistral AI"
+msgstr ""
+
+msgid "Free API key — 30 requests/min, 2 000/day."
+msgstr ""
+
+msgid "OpenAI"
+msgstr ""
+
+msgid "Paid API key required."
+msgstr ""
+
+msgid "Anthropic Claude"
+msgstr ""
+
+#: Spell Checker tab — diagnostic
+msgid "Spell-Check Engine Status"
+msgstr ""
+
+msgid "AI Provider"
+msgstr ""
+
+msgid "Spelling, grammar, and punctuation checks"
+msgstr ""
+
+msgid "Not configured"
+msgstr ""
+
+msgid "Configure a provider"
+msgstr ""
+
+msgid "PHP pspell"
+msgstr ""
+
+msgid "Used as fallback for basic spelling checks when AI is unavailable"
+msgstr ""
+
+msgid "Not installed"
+msgstr ""
+
+msgid "Optional fallback — spelling only, no grammar. Removed from PHP 8.4 core (available via PECL)."
+msgstr ""
+
+#. translators: %s: link to AI Providers tab
+msgid "No spell-check engine is available. Please %s with an API key to enable spell checking."
+msgstr ""
+
+msgid "configure an AI provider"
+msgstr ""
+
+#: Spell Checker tab
+msgid "Enable Spell Checker"
+msgstr ""
+
+msgid "Scan Settings"
+msgstr ""
+
+msgid "Configure how the spell checker crawls and checks your site content."
+msgstr ""
+
+msgid "Scan frequency"
+msgstr ""
+
+msgid "Daily"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Manual only"
+msgstr ""
+
+msgid "Post types to scan"
+msgstr ""
+
+msgid "If none are selected, all public post types will be scanned."
+msgstr ""
+
+msgid "Ignored URLs"
+msgstr ""
+
+msgid "One URL per line. Supports * wildcards."
+msgstr ""
+
+msgid "Pages matching these URLs will be skipped during scanning."
+msgstr ""
+
+msgid "Scan Status"
+msgstr ""
+
+msgid "Scanning page %1$d of %2$d (%3$d%%)"
+msgstr ""
+
+msgid "Last scan: %s"
+msgstr ""
+
+msgid "%d pages scanned"
+msgstr ""
+
+msgid "Next: %s"
+msgstr ""
+
+msgid "No scan has been run yet."
+msgstr ""
+
+msgid "Run Scan Now"
+msgstr ""
+
+msgid "Custom Dictionary"
+msgstr ""
+
+msgid "Words added here will never be flagged as spelling errors. Add words manually below, or via the \"Add to dictionary\" button on the dashboard widget."
+msgstr ""
+
+msgid "Add word"
+msgstr ""
+
+msgid "Enter word..."
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Dictionary words"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "No custom dictionary words yet."
+msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid "Import"
+msgstr ""
+
+msgid "Clear all"
+msgstr ""
+
+msgid "Remove all words from the dictionary?"
+msgstr ""
+
+msgid "Save Spell Checker Settings"
+msgstr ""
+
+#: Dashboard widget
+msgid "Spelling & Grammar Errors"
+msgstr ""
+
+msgid "Scanning..."
+msgstr ""
+
+msgid "Scanning page %1$d of %2$d (%3$d%)"
+msgstr ""
+
+msgid "Scan started..."
+msgstr ""
+
+msgid "Each page is checked by AI. You can leave this page — the scan continues in the background."
+msgstr ""
+
+msgid "Scan paused — daily limit reached. Will resume automatically tomorrow."
+msgstr ""
+
+msgid "Scan cancelled."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Start a new spell check scan?"
+msgstr ""
+
+msgid "This will scan %d pages using AI. Up to 200 pages are checked per day — larger scans continue automatically over multiple days."
+msgstr ""
+
+msgid "No spelling or grammar errors found."
+msgstr ""
+
+msgid "%1$d errors found across %2$d pages"
+msgstr ""
+
+msgid "Spell checker database table not found. Please deactivate and reactivate the plugin."
+msgstr ""
+
+msgid "No scan has been run yet. Click \"Run Scan Now\" to get started."
+msgstr ""
+
+msgid "(no title)"
+msgstr ""
+
+msgid "Edit post"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Ignore this error"
+msgstr ""
+
+msgid "Ignore"
+msgstr ""
+
+msgid "Ignore this word everywhere"
+msgstr ""
+
+msgid "Add to dictionary"
+msgstr ""
+
+msgid "%d spelling error"
+msgid_plural "%d spelling errors"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "... and %d more errors"
+msgstr ""
+
+msgid "View all errors in settings"
+msgstr ""
+
+msgid "grammar"
+msgstr ""
+
+msgid "punctuation"
+msgstr ""
+
+msgid "spelling"
+msgstr ""
+
+msgid "Once Monthly"
+msgstr ""
+
+msgid "Scan started."
+msgstr ""
+
+#: Writing assistant JS strings
+msgid "Generate"
+msgstr ""
+
+msgid "Improve"
+msgstr ""
+
+msgid "Retry"
+msgstr ""
+
+msgid "Accept"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Shorter"
+msgstr ""
+
+msgid "Longer"
+msgstr ""
+
+msgid "Guidance..."
+msgstr ""
+
+msgid "Generating..."
+msgstr ""
+
+msgid "An error occurred. Please try again."
+msgstr ""
+
+msgid "No AI provider available. Check your settings."
+msgstr ""
+
+msgid "This field needs content before it can be improved."
+msgstr ""
+
+msgid "Request timed out. Please try again."
+msgstr ""
+
+msgid "Network error. Check your connection and try again."
+msgstr ""
+
+msgid "Suggestion:"
+msgstr ""
+
+#: Error/security strings
+msgid "Security check failed. Please refresh the page."
+msgstr ""
+
+msgid "Security check failed."
+msgstr ""
+
+msgid "You do not have permission to use this feature."
+msgstr ""
+
+msgid "Missing required parameters."
+msgstr ""
+
+msgid "Missing error ID."
+msgstr ""
+
+msgid "Missing word."
+msgstr ""
+
+msgid "You do not have permission to edit this post."
+msgstr ""
+
+msgid "Permission denied."
+msgstr ""
+
+msgid "No AI provider is currently available. All providers are either disabled, missing API keys, or rate-limited. Please check your settings or try again later."
+msgstr ""
+
+#: Onboarding
+msgid "Complete your Site Profile so the AI can match your brand voice."
+msgstr ""
+
+msgid "Set up now"
+msgstr ""
+
+msgid "Dismiss"
+msgstr ""
+
+#: Usage tab
+msgid "Provider Status"
+msgstr ""
+
+msgid "Real-time status and rate limit information for each AI provider."
+msgstr ""
+
+msgid "Calls Today"
+msgstr ""
+
+msgid "Daily Limit"
+msgstr ""
+
+msgid "Requests/min"
+msgstr ""
+
+msgid "Last Call"
+msgstr ""
+
+msgid "Rate limited"
+msgstr ""
+
+msgid "Unavailable"
+msgstr ""
+
+msgid "%ds ago"
+msgstr ""
+
+msgid "%dm ago"
+msgstr ""
+
+msgid "%dh ago"
+msgstr ""
+
+msgid "Usage Summary"
+msgstr ""
+
+msgid "Total API calls today: %d"
+msgstr ""
+
+#: Prompting tips
+msgid "Prompting tips"
+msgstr ""
+
+msgid "<strong>Be specific</strong> — Describe the tone, audience, and length you want. \"Professional 2-paragraph summary\" beats \"write something.\""
+msgstr ""
+
+msgid "<strong>Give context</strong> — Mention what the content is for: blog post, product description, landing page, email…"
+msgstr ""
+
+msgid "<strong>Set the tone</strong> — Use words like \"casual,\" \"formal,\" \"friendly,\" \"persuasive,\" or \"technical.\""
+msgstr ""
+
+msgid "<strong>Request a structure</strong> — Ask for short sentences, key points, a question-and-answer format, or a specific layout."
+msgstr ""
+
+msgid "<strong>Iterate</strong> — Not quite right? Accept the suggestion, tweak your guidance, then hit Improve to refine it further."
+msgstr ""
+
+msgid "Examples:"
+msgstr ""
+
+msgid "\"Friendly 3-sentence product description for parents of toddlers\""
+msgstr ""
+
+msgid "\"Professional blog intro about sustainable architecture, max 100 words\""
+msgstr ""
+
+msgid "\"Casual bulleted list of 5 benefits of our loyalty program\""
+msgstr ""
+
+#: PHP version check
+msgid "9W AI Writing Assistant requires PHP 8.0 or higher. Your server is running PHP "
+msgstr ""
+
