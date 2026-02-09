@@ -37,7 +37,9 @@ class Context_Builder {
         string $mode = 'generate',
         string $existing_text = '',
         string $guidance = '',
-        string $language = 'fr'
+        string $language = 'fr',
+        array $row_context = [],
+        array $repeater_siblings = []
     ): string {
         $parts = [];
 
@@ -53,7 +55,7 @@ class Context_Builder {
         }
 
         // 3. Field context.
-        $parts[] = $this->build_field_context( $field_id, $post_id );
+        $parts[] = $this->build_field_context( $field_id, $post_id, $row_context, $repeater_siblings );
         $parts[] = '';
 
         // 4. Language.
@@ -77,7 +79,7 @@ class Context_Builder {
         }
 
         // 7. Task instruction based on mode.
-        $parts[] = $this->get_task_instruction( $mode, $language );
+        $parts[] = $this->get_task_instruction( $mode, $language, ! empty( $row_context ) );
 
         return implode( "\n", $parts );
     }
@@ -85,7 +87,7 @@ class Context_Builder {
     /**
      * Build field-level context block.
      */
-    private function build_field_context( string $field_id, int $post_id ): string {
+    private function build_field_context( string $field_id, int $post_id, array $row_context = [], array $repeater_siblings = [] ): string {
         $field = $this->detector->get_field_context( $field_id );
         $lines = [ 'FIELD CONTEXT:' ];
 
@@ -115,8 +117,32 @@ class Context_Builder {
         // Parent context.
         if ( $field['parent_label'] ) {
             $lines[] = '- Parent field: "' . $field['parent_label'] . '" (' . $field['parent_type'] . ')';
-            if ( $field['sibling_fields'] ) {
-                $lines[] = '- Sibling fields: ' . implode( ', ', $field['sibling_fields'] );
+        }
+
+        // Row context: sibling field values from the CURRENT repeater/group row.
+        if ( ! empty( $row_context ) ) {
+            $lines[] = '';
+            $lines[] = 'CURRENT ROW (you are writing for THIS item):';
+            foreach ( $row_context as $key => $value ) {
+                $sibling_field = $this->detector->get_acf_field_object( $key );
+                $label         = $sibling_field ? ( $sibling_field['label'] ?? $key ) : $key;
+                $preview       = mb_strlen( $value ) > 200 ? mb_substr( $value, 0, 200 ) . '...' : $value;
+                $lines[]       = '- ' . $label . ': "' . $preview . '"';
+            }
+        }
+
+        // Other rows in the same repeater — for overlap avoidance.
+        if ( ! empty( $repeater_siblings ) ) {
+            $lines[] = '';
+            $lines[] = 'OTHER ROWS IN THIS REPEATER (do NOT duplicate or overlap with their content):';
+            foreach ( $repeater_siblings as $i => $row ) {
+                $parts = [];
+                foreach ( $row as $key => $value ) {
+                    $sibling_field = $this->detector->get_acf_field_object( $key );
+                    $label         = $sibling_field ? ( $sibling_field['label'] ?? $key ) : $key;
+                    $parts[]       = $label . ': "' . $value . '"';
+                }
+                $lines[] = '- Row ' . ( $i + 1 ) . ': ' . implode( ' | ', $parts );
             }
         }
 
@@ -134,21 +160,29 @@ class Context_Builder {
     /**
      * Get the task instruction based on the requested mode.
      */
-    private function get_task_instruction( string $mode, string $language ): string {
+    private function get_task_instruction( string $mode, string $language, bool $has_row_context = false ): string {
         $language_name = $this->get_language_name( $language );
+
+        $row_hint = $has_row_context
+            ? 'Pay close attention to the OTHER FIELDS IN THIS ROW — they describe the specific item this field belongs to. Your output must be directly relevant to that item. '
+            : '';
 
         return match ( $mode ) {
             'improve' => "Task: Improve the existing text. Keep the same meaning but make it more engaging and professional. " .
+                         $row_hint .
                          "Write in the site's established voice and style. Write in {$language_name}. " .
                          "Respect the character limit if specified. Return ONLY the improved text, no explanations.",
 
             'shorter' => "Task: Rewrite the existing text to be significantly shorter while preserving the key message. " .
+                         $row_hint .
                          "Write in {$language_name}. Return ONLY the shortened text, no explanations.",
 
             'longer'  => "Task: Expand the existing text with more detail and richness while keeping the same tone and topic. " .
+                         $row_hint .
                          "Write in {$language_name}. Respect the character limit if specified. Return ONLY the expanded text, no explanations.",
 
             default   => "Task: Generate new text for this field based on the context and guidance provided. " .
+                         $row_hint .
                          "Write in the site's established voice and style. Write in {$language_name}. " .
                          "Respect the character limit if specified. Return ONLY the generated text, no explanations.",
         };

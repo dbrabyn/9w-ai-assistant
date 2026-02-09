@@ -60,8 +60,7 @@ $profile_pct_class = $profile_pct < 40 ? 'nwai-badge-low'
             <!-- ═══ SITE PROFILE TAB ═══ -->
 
             <form method="post" action="options.php">
-                <?php settings_fields( '9w_ai_settings' ); ?>
-                <input type="hidden" name="option_page" value="9w_ai_settings">
+                <?php settings_fields( '9w_ai_profile_group' ); ?>
 
                 <div class="nwai-section">
                     <h2><?php esc_html_e( 'About Your Site', '9w-ai-assistant' ); ?></h2>
@@ -208,17 +207,38 @@ $profile_pct_class = $profile_pct < 40 ? 'nwai-badge-low'
         <?php elseif ( 'ai-providers' === $active_tab ) : ?>
             <!-- ═══ AI PROVIDERS TAB ═══ -->
             <form method="post" action="options.php">
-                <?php settings_fields( '9w_ai_settings' ); ?>
+                <?php settings_fields( '9w_ai_providers_group' ); ?>
+
+                <?php
+                $enabled_providers  = $providers['enabled'] ?? [];
+                $priority_order     = $providers['priority'] ?? array_keys( $all_providers );
+                $stored_keys        = $providers['keys'] ?? [];
+
+                // Per-provider help links.
+                $provider_help = [
+                    'gemini'     => 'https://aistudio.google.com/app/apikey',
+                    'openai'     => 'https://platform.openai.com/api-keys',
+                    'anthropic'  => 'https://console.anthropic.com/',
+                    'groq'       => 'https://console.groq.com/keys',
+                    'mistral'    => 'https://console.mistral.ai/',
+                    'deepseek'   => 'https://platform.deepseek.com/',
+                    'openrouter' => 'https://openrouter.ai/keys',
+                ];
+                ?>
+
+                <!-- Security info box -->
+                <div class="nwai-key-security-box">
+                    <h3><?php esc_html_e( 'API Key Security', '9w-ai-assistant' ); ?></h3>
+                    <ul>
+                        <li><?php esc_html_e( 'Keys are encrypted before storage and never shared', '9w-ai-assistant' ); ?></li>
+                        <li><?php esc_html_e( 'Requests are sent server-side — keys never appear in page source, logs, or errors', '9w-ai-assistant' ); ?></li>
+                    </ul>
+                    <p class="nwai-key-security-footer"><?php esc_html_e( 'You remain in full control of usage and billing with each provider.', '9w-ai-assistant' ); ?></p>
+                </div>
 
                 <div class="nwai-section">
                     <h2><?php esc_html_e( 'AI Providers', '9w-ai-assistant' ); ?></h2>
-                    <p class="description"><?php esc_html_e( 'Enable providers and add your API keys. When a provider hits its rate limit, the plugin automatically switches to the next available one.', '9w-ai-assistant' ); ?></p>
-
-                    <?php
-                    $enabled_providers  = $providers['enabled'] ?? [];
-                    $priority_order     = $providers['priority'] ?? array_keys( $all_providers );
-                    $stored_keys        = $providers['keys'] ?? [];
-                    ?>
+                    <p class="description"><?php esc_html_e( 'Enter one API key per provider. You can enable one or multiple providers — when one hits its rate limit, the plugin switches to the next. Keys can be changed or removed at any time.', '9w-ai-assistant' ); ?></p>
 
                     <table class="widefat nwai-providers-table">
                         <thead>
@@ -237,8 +257,10 @@ $profile_pct_class = $profile_pct < 40 ? 'nwai-badge-low'
                                 $is_enabled    = in_array( $provider_id, $enabled_providers, true );
                                 $has_key       = ! empty( $stored_keys[ $provider_id ] );
                                 $is_mock       = 'mock' === $provider_id;
+                                $key_hint      = $has_key ? \NWAI\Settings::get_key_hint( $stored_keys[ $provider_id ] ) : '';
+                                $help          = $provider_help[ $provider_id ] ?? null;
                             ?>
-                                <tr>
+                                <tr data-provider="<?php echo esc_attr( $provider_id ); ?>">
                                     <input type="hidden" name="9w_ai_provider_settings[priority][]" value="<?php echo esc_attr( $provider_id ); ?>">
                                     <td>
                                         <input type="checkbox"
@@ -248,17 +270,31 @@ $profile_pct_class = $profile_pct < 40 ? 'nwai-badge-low'
                                     </td>
                                     <td>
                                         <strong><?php echo esc_html( $provider_info['label'] ); ?></strong>
-                                        <p class="description"><?php echo esc_html( $provider_info['description'] ); ?></p>
+                                        <?php if ( $help ) : ?>
+                                            — <a class="nwai-provider-help" href="<?php echo esc_url( $help ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get API key', '9w-ai-assistant' ); ?> &#8599;</a>
+                                        <?php endif; ?>
+                                        <br><span class="description"><?php echo esc_html( $provider_info['description'] ); ?></span>
+                                        <?php if ( ! empty( $provider_info['model'] ) ) : ?>
+                                            · <code class="nwai-provider-model"><?php echo esc_html( $provider_info['model'] ); ?></code>
+                                        <?php endif; ?>
+                                        <?php if ( ! empty( $provider_info['quota'] ) ) : ?>
+                                            · <span class="description nwai-provider-quota"><?php echo esc_html( $provider_info['quota'] ); ?></span>
+                                        <?php endif; ?>
                                     </td>
                                     <td>
                                         <?php if ( ! $is_mock ) : ?>
-                                            <input type="password"
+                                            <input type="<?php echo $has_key ? 'text' : 'password'; ?>"
                                                    name="9w_ai_provider_settings[keys][<?php echo esc_attr( $provider_id ); ?>]"
-                                                   value="<?php echo $has_key ? '••••••••' : ''; ?>"
-                                                   class="regular-text"
+                                                   value="<?php echo esc_attr( $key_hint ); ?>"
+                                                   class="regular-text nwai-key-input<?php echo $has_key ? ' nwai-key-hint' : ''; ?>"
                                                    placeholder="<?php esc_attr_e( 'Enter API key...', '9w-ai-assistant' ); ?>"
-                                                   autocomplete="off">
-                                            <?php if ( 'openrouter' === $provider_id ) : ?>
+                                                   autocomplete="off"
+                                                   data-provider="<?php echo esc_attr( $provider_id ); ?>"
+                                                   data-has-key="<?php echo $has_key ? '1' : '0'; ?>">
+                                            <button type="button" class="button button-small nwai-test-key-btn" data-provider="<?php echo esc_attr( $provider_id ); ?>">
+                                                <?php esc_html_e( 'Test', '9w-ai-assistant' ); ?>
+                                            </button>
+                                            <?php if ( 'openrouter' === $provider_id && $has_key ) : ?>
                                                 <br>
                                                 <input type="text"
                                                        name="9w_ai_provider_settings[openrouter_model]"
@@ -266,19 +302,25 @@ $profile_pct_class = $profile_pct < 40 ? 'nwai-badge-low'
                                                        class="regular-text"
                                                        placeholder="deepseek/deepseek-chat"
                                                        style="margin-top:4px;">
-                                                <p class="description"><?php esc_html_e( 'Model ID (leave blank for default). Browse models at openrouter.ai/models', '9w-ai-assistant' ); ?></p>
+                                                <p class="description"><?php
+                                                    printf(
+                                                        /* translators: %s: link to OpenRouter models page */
+                                                        esc_html__( 'Model ID (leave blank for default). %s', '9w-ai-assistant' ),
+                                                        '<a href="https://openrouter.ai/models" target="_blank" rel="noopener">' . esc_html__( 'Browse models', '9w-ai-assistant' ) . ' &#8599;</a>'
+                                                    );
+                                                ?></p>
                                             <?php endif; ?>
                                         <?php else : ?>
                                             <span class="description"><?php esc_html_e( 'No key required', '9w-ai-assistant' ); ?></span>
                                         <?php endif; ?>
                                     </td>
-                                    <td>
+                                    <td class="nwai-status-cell">
                                         <?php if ( $is_mock && $is_enabled ) : ?>
                                             <span class="nwai-status nwai-status-ok"><?php esc_html_e( 'Available', '9w-ai-assistant' ); ?></span>
                                         <?php elseif ( $is_enabled && $has_key ) : ?>
-                                            <span class="nwai-status nwai-status-ok"><?php esc_html_e( 'Available', '9w-ai-assistant' ); ?></span>
+                                            <span class="nwai-status nwai-status-ok"><?php esc_html_e( 'Key saved', '9w-ai-assistant' ); ?></span>
                                         <?php elseif ( $is_enabled && ! $has_key && ! $is_mock ) : ?>
-                                            <span class="nwai-status nwai-status-warn"><?php esc_html_e( 'No key', '9w-ai-assistant' ); ?></span>
+                                            <span class="nwai-status nwai-status-warn"><?php esc_html_e( 'Missing key', '9w-ai-assistant' ); ?></span>
                                         <?php else : ?>
                                             <span class="nwai-status nwai-status-off"><?php esc_html_e( 'Disabled', '9w-ai-assistant' ); ?></span>
                                         <?php endif; ?>
@@ -291,13 +333,121 @@ $profile_pct_class = $profile_pct < 40 ? 'nwai-badge-low'
                     </table>
                 </div>
 
+                <div class="nwai-section">
+                    <h2><?php esc_html_e( 'Access Control', '9w-ai-assistant' ); ?></h2>
+                    <table class="form-table">
+                        <tr>
+                            <th scope="row"><?php esc_html_e( 'Roles that can use AI', '9w-ai-assistant' ); ?></th>
+                            <td>
+                                <?php
+                                $allowed_roles = $providers['allowed_roles'] ?? [ 'administrator', 'editor', 'author', 'contributor' ];
+                                $wp_roles      = wp_roles()->roles;
+                                foreach ( $wp_roles as $role_slug => $role_data ) :
+                                    $is_admin = 'administrator' === $role_slug;
+                                ?>
+                                    <label class="nwai-radio-label">
+                                        <input type="checkbox"
+                                               name="9w_ai_provider_settings[allowed_roles][]"
+                                               value="<?php echo esc_attr( $role_slug ); ?>"
+                                               <?php checked( $is_admin || in_array( $role_slug, $allowed_roles, true ) ); ?>
+                                               <?php disabled( $is_admin ); ?>>
+                                        <?php echo esc_html( preg_replace( '#[\s\x{00A0}\x{202F}]*/[\s\x{00A0}\x{202F}]*#u', '/', translate_user_role( $role_data['name'] ) ) ); ?>
+                                        <?php if ( $is_admin ) : ?>
+                                            <span class="description">(<?php esc_html_e( 'always enabled', '9w-ai-assistant' ); ?>)</span>
+                                        <?php endif; ?>
+                                    </label><br>
+                                <?php endforeach; ?>
+                                <?php // Hidden field ensures administrator is always submitted even though its checkbox is disabled. ?>
+                                <input type="hidden" name="9w_ai_provider_settings[allowed_roles][]" value="administrator">
+                                <p class="description"><?php esc_html_e( 'Unchecked roles will not see the AI writing assistant on post edit screens.', '9w-ai-assistant' ); ?></p>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
                 <?php submit_button( __( 'Save Providers', '9w-ai-assistant' ) ); ?>
             </form>
+
+            <script>
+            jQuery(function($) {
+                var nonce = '<?php echo esc_js( wp_create_nonce( '9w_ai_nonce' ) ); ?>';
+
+                // Key hint: on focus, clear the masked hint and switch to password field.
+                // On blur, if empty, restore the hint.
+                $('.nwai-key-input').on('focus', function() {
+                    var $input = $(this);
+                    if ($input.hasClass('nwai-key-hint')) {
+                        $input.data('hint', $input.val());
+                        $input.val('').attr('type', 'password').removeClass('nwai-key-hint');
+                    }
+                }).on('blur', function() {
+                    var $input = $(this);
+                    var hint = $input.data('hint');
+                    if (hint && $input.val() === '') {
+                        $input.val(hint).attr('type', 'text').addClass('nwai-key-hint');
+                    }
+                });
+
+                $('.nwai-test-key-btn').on('click', function() {
+                    var $btn = $(this);
+                    var providerId = $btn.data('provider');
+                    var $statusCell = $btn.closest('tr').find('.nwai-status-cell');
+
+                    // Grab key from the input field (allows testing before saving).
+                    var $keyInput = $btn.closest('tr').find('.nwai-key-input');
+                    var keyVal = $keyInput.val() || '';
+                    // Don't send masked hints (••••••••...) — let the server use the saved key.
+                    var isMasked = keyVal.indexOf('••••') === 0;
+
+                    $btn.prop('disabled', true).addClass('nwai-testing');
+                    $statusCell.html('<span class="nwai-status nwai-status-off"><?php echo esc_js( __( 'Testing...', '9w-ai-assistant' ) ); ?></span>');
+
+                    var data = {
+                        action: '9w_ai_test_key',
+                        nonce: nonce,
+                        provider_id: providerId
+                    };
+                    if (keyVal && !isMasked) {
+                        data.api_key = keyVal;
+                    }
+
+                    function done() {
+                        $btn.prop('disabled', false).removeClass('nwai-testing');
+                    }
+
+                    function showError(label, detail) {
+                        var html = '<span class="nwai-status nwai-status-error">' + label + '</span>';
+                        if (detail) {
+                            html += '<p class="description nwai-test-detail">' + $('<span>').text(detail).html() + '</p>';
+                        }
+                        $statusCell.html(html);
+                    }
+
+                    $.post(ajaxurl, data, function(response) {
+                        done();
+                        if (response.success) {
+                            $statusCell.html('<span class="nwai-status nwai-status-ok"><?php echo esc_js( __( 'Connected', '9w-ai-assistant' ) ); ?></span>');
+                        } else {
+                            var detail = (response.data && response.data.message) || '';
+                            showError('<?php echo esc_js( __( 'Invalid', '9w-ai-assistant' ) ); ?>', detail);
+                        }
+                    }).fail(function(xhr) {
+                        done();
+                        var detail = '';
+                        try {
+                            var resp = JSON.parse(xhr.responseText);
+                            if (resp.data && resp.data.message) detail = resp.data.message;
+                        } catch(e) {}
+                        showError('<?php echo esc_js( __( 'Error', '9w-ai-assistant' ) ); ?>', detail);
+                    });
+                });
+            });
+            </script>
 
         <?php elseif ( 'writing-style' === $active_tab ) : ?>
             <!-- ═══ WRITING STYLE TAB ═══ -->
             <form method="post" action="options.php">
-                <?php settings_fields( '9w_ai_settings' ); ?>
+                <?php settings_fields( '9w_ai_style_group' ); ?>
 
                 <?php
                 $formality       = (int) ( $style['formality'] ?? 5 );
@@ -568,7 +718,7 @@ $profile_pct_class = $profile_pct < 40 ? 'nwai-badge-low'
             ?>
 
             <form method="post" action="options.php">
-                <?php settings_fields( '9w_ai_settings' ); ?>
+                <?php settings_fields( '9w_ai_spell_group' ); ?>
 
                 <div class="nwai-section">
                     <label class="nwai-toggle-label">
@@ -827,7 +977,7 @@ $profile_pct_class = $profile_pct < 40 ? 'nwai-badge-low'
                 <h2><?php esc_html_e( 'Provider Status', '9w-ai-assistant' ); ?></h2>
                 <p class="description"><?php esc_html_e( 'Real-time status and rate limit information for each AI provider.', '9w-ai-assistant' ); ?></p>
 
-                <table class="widefat nwai-providers-table">
+                <table class="widefat nwai-usage-table">
                     <thead>
                         <tr>
                             <th><?php esc_html_e( 'Provider', '9w-ai-assistant' ); ?></th>

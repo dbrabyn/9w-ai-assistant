@@ -30,7 +30,7 @@ class Ajax_Handler {
         }
 
         // 2. Check capability.
-        if ( ! current_user_can( 'edit_posts' ) ) {
+        if ( ! \NWAI\Settings::user_can_use_ai() ) {
             wp_send_json_error( [
                 'message' => __( 'You do not have permission to use this feature.', '9w-ai-assistant' ),
             ], 403 );
@@ -43,6 +43,35 @@ class Ajax_Handler {
         $guidance      = sanitize_textarea_field( $_POST['guidance'] ?? '' );
         $language      = sanitize_text_field( $_POST['language'] ?? 'fr' );
         $mode          = sanitize_text_field( $_POST['mode'] ?? 'generate' );
+
+        // Row context: sibling field values from the same repeater row (JSON).
+        $row_context = [];
+        if ( ! empty( $_POST['row_context'] ) ) {
+            $decoded = json_decode( wp_unslash( $_POST['row_context'] ), true );
+            if ( is_array( $decoded ) ) {
+                foreach ( $decoded as $key => $value ) {
+                    $row_context[ sanitize_text_field( $key ) ] = sanitize_textarea_field( $value );
+                }
+            }
+        }
+
+        // Repeater siblings: field values from OTHER rows in the same repeater (JSON array).
+        $repeater_siblings = [];
+        if ( ! empty( $_POST['repeater_siblings'] ) ) {
+            $decoded = json_decode( wp_unslash( $_POST['repeater_siblings'] ), true );
+            if ( is_array( $decoded ) ) {
+                foreach ( $decoded as $row ) {
+                    if ( ! is_array( $row ) ) {
+                        continue;
+                    }
+                    $clean_row = [];
+                    foreach ( $row as $key => $value ) {
+                        $clean_row[ sanitize_text_field( $key ) ] = sanitize_textarea_field( $value );
+                    }
+                    $repeater_siblings[] = $clean_row;
+                }
+            }
+        }
 
         if ( ! $post_id || ! $field_id ) {
             wp_send_json_error( [
@@ -69,7 +98,16 @@ class Ajax_Handler {
             $language = 'fr';
         }
 
-        // 5. Build prompt.
+        // 5. Throttle: one request per user+post every 5 seconds.
+        $throttle_key = '9w_ai_throttle_' . get_current_user_id() . '_' . $post_id;
+        if ( get_transient( $throttle_key ) ) {
+            wp_send_json_error( [
+                'message' => __( 'Please wait a few seconds before generating again.', '9w-ai-assistant' ),
+            ], 429 );
+        }
+        set_transient( $throttle_key, 1, 5 );
+
+        // 6. Build prompt.
         $context_builder = new Context_Builder();
         $prompt = $context_builder->build_prompt(
             $field_id,
@@ -77,10 +115,12 @@ class Ajax_Handler {
             $mode,
             $existing_text,
             $guidance,
-            $language
+            $language,
+            $row_context,
+            $repeater_siblings
         );
 
-        // 6. Get AI provider and generate.
+        // 7. Get AI provider and generate.
         try {
             $router   = new AI_Router();
             $provider = $router->get_available_provider();
@@ -109,9 +149,9 @@ class Ajax_Handler {
      */
     private function get_max_tokens_for_mode( string $mode ): int {
         return match ( $mode ) {
-            'shorter' => 256,
-            'longer'  => 2048,
-            default   => 1024,
+            'shorter' => 512,
+            'longer'  => 4096,
+            default   => 2048,
         };
     }
 

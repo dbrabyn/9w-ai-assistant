@@ -213,6 +213,12 @@
 
             if (!key) return;
 
+            // Skip subfields inside the repeater clone/template row. ACF clones
+            // this hidden row when the user adds a new row — if we inject our
+            // DOM here, the clone will have trigger buttons without event
+            // listeners, and the append handler will skip re-injection.
+            if (fieldEl.closest('.acf-clone')) return;
+
             // Use DOM-based checks instead of injectedFields Set, because
             // repeater subfields share the same data-key across all rows.
 
@@ -480,7 +486,6 @@
                             <button type="button" class="nwai-btn nwai-btn-success nwai-btn-accept">${icon('check')} ${i18n.accept}</button>
                             <button type="button" class="nwai-btn nwai-btn-clear">${icon('x')} ${i18n.clear}</button>
                             <button type="button" class="nwai-btn nwai-btn-retry" data-mode="retry">${icon('refreshCw')} ${i18n.retry}</button>
-                            <button type="button" class="nwai-btn nwai-btn-edit-suggestion">${icon('pencil')} ${i18n.edit}</button>
                             <button type="button" class="nwai-btn nwai-btn-shorter" data-mode="shorter">${icon('minus')} ${i18n.shorter}</button>
                             <button type="button" class="nwai-btn nwai-btn-longer" data-mode="longer">${icon('plus')} ${i18n.longer}</button>
                         </div>
@@ -551,11 +556,21 @@
                 });
             });
 
-            // Accept button.
+            // Accept button — copy to field, then close panel.
             wrapper.querySelector('.nwai-btn-accept')?.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const suggestionEl = wrapper.querySelector('.nwai-suggestion-text');
                 this.acceptSuggestion(targetEl, suggestionEl.textContent.trim(), fieldType);
+
+                // Reset suggestion state.
+                wrapper.querySelector('.nwai-suggestion').classList.remove('nwai-has-suggestion');
+                suggestionEl.textContent = '';
+                wrapper.querySelector('.nwai-provider-badge').textContent = '';
+
+                // Close the panel.
+                panel.classList.remove('nwai-panel-open');
+                trigger.classList.remove('nwai-trigger-active');
+                trigger.setAttribute('aria-expanded', 'false');
             });
 
             // Clear button.
@@ -564,17 +579,6 @@
                 wrapper.querySelector('.nwai-suggestion').classList.remove('nwai-has-suggestion');
                 wrapper.querySelector('.nwai-suggestion-text').textContent = '';
                 wrapper.querySelector('.nwai-provider-badge').textContent = '';
-            });
-
-            // Edit suggestion button.
-            wrapper.querySelector('.nwai-btn-edit-suggestion')?.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const suggestionEl = wrapper.querySelector('.nwai-suggestion-text');
-                const isEditable = suggestionEl.contentEditable === 'true';
-                suggestionEl.contentEditable = isEditable ? 'false' : 'true';
-                if (!isEditable) {
-                    suggestionEl.focus();
-                }
             });
 
             // Update Generate/Improve visibility based on field content.
@@ -667,6 +671,18 @@
                 formData.append('guidance', guidance);
                 formData.append('language', this.language);
                 formData.append('mode', mode);
+
+                // Include sibling field values from the same repeater row.
+                const rowContext = this.collectRowContext(targetEl, fieldId);
+                if (rowContext) {
+                    formData.append('row_context', rowContext);
+
+                    // Include other rows in the repeater for overlap avoidance.
+                    const siblingRows = this.collectRepeaterSiblings(targetEl);
+                    if (siblingRows) {
+                        formData.append('repeater_siblings', siblingRows);
+                    }
+                }
 
                 const response = await fetch(ajaxUrl, {
                     method: 'POST',
@@ -1098,6 +1114,105 @@
                     }
                 });
             }
+        }
+
+        /**
+         * Collect sibling field values from the same repeater row.
+         * Returns a JSON string of {field_key: value} pairs, or null.
+         */
+        collectRowContext(targetEl, currentFieldKey) {
+            const el = targetEl._editorId
+                ? document.getElementById(targetEl._editorId)
+                : targetEl;
+            if (!el) return null;
+
+            const row = el.closest('.acf-row');
+            if (!row || row.classList.contains('acf-clone')) return null;
+
+            const siblings = {};
+            row.querySelectorAll('.acf-field').forEach(fieldEl => {
+                const key = fieldEl.dataset.key;
+                const type = fieldEl.dataset.type;
+                if (!key || key === currentFieldKey) return;
+
+                let value = '';
+                if (type === 'text') {
+                    const input = fieldEl.querySelector('input[type="text"]');
+                    value = input ? input.value.trim() : '';
+                } else if (type === 'textarea') {
+                    const ta = fieldEl.querySelector('textarea');
+                    value = ta ? ta.value.trim() : '';
+                } else if (type === 'wysiwyg') {
+                    const ta = fieldEl.querySelector('textarea.wp-editor-area');
+                    if (ta) value = getEditorContent(ta.id).trim();
+                } else if (type === 'number') {
+                    const input = fieldEl.querySelector('input[type="number"]');
+                    value = input ? input.value.trim() : '';
+                } else if (type === 'select') {
+                    const select = fieldEl.querySelector('select');
+                    if (select && select.selectedIndex >= 0) {
+                        value = select.options[select.selectedIndex].text.trim();
+                    }
+                }
+
+                if (value) {
+                    siblings[key] = value;
+                }
+            });
+
+            return Object.keys(siblings).length > 0 ? JSON.stringify(siblings) : null;
+        }
+
+        /**
+         * Collect field values from OTHER rows in the same repeater.
+         * Returns a JSON array of {field_key: value} objects (max 10 rows, values truncated).
+         */
+        collectRepeaterSiblings(targetEl) {
+            const el = targetEl._editorId
+                ? document.getElementById(targetEl._editorId)
+                : targetEl;
+            if (!el) return null;
+
+            const currentRow = el.closest('.acf-row');
+            if (!currentRow || currentRow.classList.contains('acf-clone')) return null;
+
+            const repeater = currentRow.closest('.acf-repeater');
+            if (!repeater) return null;
+
+            const rows = [];
+            repeater.querySelectorAll(':scope > .acf-table > tbody > .acf-row, :scope > .acf-fields > .acf-row').forEach(row => {
+                if (row === currentRow || row.classList.contains('acf-clone')) return;
+                if (rows.length >= 10) return;
+
+                const rowData = {};
+                row.querySelectorAll('.acf-field').forEach(fieldEl => {
+                    const key = fieldEl.dataset.key;
+                    const type = fieldEl.dataset.type;
+                    if (!key) return;
+
+                    let value = '';
+                    if (type === 'text') {
+                        const input = fieldEl.querySelector('input[type="text"]');
+                        value = input ? input.value.trim() : '';
+                    } else if (type === 'textarea') {
+                        const ta = fieldEl.querySelector('textarea');
+                        value = ta ? ta.value.trim() : '';
+                    } else if (type === 'wysiwyg') {
+                        const ta = fieldEl.querySelector('textarea.wp-editor-area');
+                        if (ta) value = getEditorContent(ta.id).trim();
+                    }
+
+                    if (value) {
+                        rowData[key] = value.length > 200 ? value.substring(0, 200) + '…' : value;
+                    }
+                });
+
+                if (Object.keys(rowData).length > 0) {
+                    rows.push(rowData);
+                }
+            });
+
+            return rows.length > 0 ? JSON.stringify(rows) : null;
         }
 
         /**

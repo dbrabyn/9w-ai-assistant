@@ -173,17 +173,29 @@ class Field_Detector {
      * Recursively extract text field summaries from ACF fields.
      */
     private function extract_field_summary( array $fields, array &$summary, int $depth = 0 ): void {
-        if ( $depth > 3 ) {
+        if ( $depth > 2 ) {
             return;
         }
 
         foreach ( $fields as $key => $value ) {
+            // Skip numeric keys — these are repeater/flexible-content rows.
+            // Row-specific context is handled separately via row_context.
+            if ( is_numeric( $key ) ) {
+                continue;
+            }
+
             if ( is_string( $value ) && mb_strlen( $value ) > 2 && mb_strlen( $value ) < 500 ) {
                 $label = ucfirst( str_replace( '_', ' ', $key ) );
                 $preview = mb_strlen( $value ) > 100 ? mb_substr( $value, 0, 100 ) . '...' : $value;
                 $summary[] = $label . ': ' . $preview;
             } elseif ( is_array( $value ) ) {
-                $this->extract_field_summary( $value, $summary, $depth + 1 );
+                // For repeater/group fields, note the count instead of dumping contents.
+                if ( isset( $value[0] ) && is_array( $value[0] ) ) {
+                    $label = ucfirst( str_replace( '_', ' ', $key ) );
+                    $summary[] = $label . ': ' . count( $value ) . ' items';
+                } else {
+                    $this->extract_field_summary( $value, $summary, $depth + 1 );
+                }
             }
         }
     }

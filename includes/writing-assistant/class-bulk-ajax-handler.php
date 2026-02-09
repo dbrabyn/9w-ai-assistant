@@ -37,7 +37,7 @@ class Bulk_Ajax_Handler {
         }
 
         // 2. Check capability.
-        if ( ! current_user_can( 'edit_posts' ) ) {
+        if ( ! \NWAI\Settings::user_can_use_ai() ) {
             wp_send_json_error( [
                 'message' => __( 'You do not have permission to use this feature.', '9w-ai-assistant' ),
             ], 403 );
@@ -69,7 +69,16 @@ class Bulk_Ajax_Handler {
             $language = 'fr';
         }
 
-        // 5. Discover subfield structure from ACF.
+        // 5. Throttle: one request per user+post every 10 seconds (bulk is heavier).
+        $throttle_key = '9w_ai_throttle_' . get_current_user_id() . '_' . $post_id;
+        if ( get_transient( $throttle_key ) ) {
+            wp_send_json_error( [
+                'message' => __( 'Please wait a few seconds before generating again.', '9w-ai-assistant' ),
+            ], 429 );
+        }
+        set_transient( $throttle_key, 1, 10 );
+
+        // 6. Discover subfield structure from ACF.
         if ( ! function_exists( 'acf_get_field' ) ) {
             wp_send_json_error( [
                 'message' => __( 'ACF is required for bulk repeater generation.', '9w-ai-assistant' ),
@@ -90,7 +99,7 @@ class Bulk_Ajax_Handler {
             ], 400 );
         }
 
-        // 6. Build prompt and generate.
+        // 7. Build prompt and generate.
         $prompt = $this->build_bulk_prompt(
             $repeater_field,
             $subfields,

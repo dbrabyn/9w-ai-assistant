@@ -26,7 +26,7 @@ class Dashboard_Widget {
      * Register the dashboard widget.
      */
     public function register_widget(): void {
-        if ( ! current_user_can( 'edit_posts' ) ) {
+        if ( ! \NWAI\Settings::user_can_use_ai() ) {
             return;
         }
 
@@ -432,11 +432,11 @@ class Dashboard_Widget {
     /**
      * Verify AJAX request (nonce + capability).
      */
-    private function verify_ajax( string $capability = 'edit_posts' ): void {
+    private function verify_ajax(): void {
         if ( ! check_ajax_referer( '9w_ai_spell_nonce', 'nonce', false ) ) {
             wp_send_json_error( [ 'message' => __( 'Security check failed.', '9w-ai-assistant' ) ], 403 );
         }
-        if ( ! current_user_can( $capability ) ) {
+        if ( ! \NWAI\Settings::user_can_use_ai() ) {
             wp_send_json_error( [ 'message' => __( 'Permission denied.', '9w-ai-assistant' ) ], 403 );
         }
     }
@@ -445,7 +445,7 @@ class Dashboard_Widget {
      * Admin bar alert when spelling errors exist.
      */
     public function admin_bar_alert( \WP_Admin_Bar $wp_admin_bar ): void {
-        if ( ! current_user_can( 'edit_posts' ) || ! is_admin() ) {
+        if ( ! \NWAI\Settings::user_can_use_ai() || ! is_admin() ) {
             return;
         }
 

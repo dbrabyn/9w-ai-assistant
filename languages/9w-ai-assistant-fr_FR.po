@@ -269,9 +269,22 @@ msgstr "Échec de l'analyse."
 msgid "An error occurred."
 msgstr "Une erreur est survenue."
 
-#: AI Providers tab
-msgid "Enable providers and add your API keys. When a provider hits its rate limit, the plugin automatically switches to the next available one."
-msgstr "Activez les fournisseurs et ajoutez vos clés API. Lorsqu'un fournisseur atteint sa limite, le plugin bascule automatiquement vers le suivant."
+#: AI Providers tab — security info box
+msgid "API Key Security"
+msgstr "Sécurité des clés API"
+
+msgid "Keys are encrypted before storage and never shared"
+msgstr "Les clés sont chiffrées avant stockage et jamais partagées"
+
+msgid "Requests are sent server-side — keys never appear in page source, logs, or errors"
+msgstr "Les requêtes sont envoyées côté serveur — les clés n'apparaissent jamais dans le code source, les logs ou les erreurs"
+
+msgid "You remain in full control of usage and billing with each provider."
+msgstr "Vous gardez le contrôle total de l'utilisation et de la facturation auprès de chaque fournisseur."
+
+#: AI Providers tab — table
+msgid "Enter one API key per provider. You can enable one or multiple providers — when one hits its rate limit, the plugin switches to the next. Keys can be changed or removed at any time."
+msgstr "Saisissez une clé API par fournisseur. Vous pouvez en activer un ou plusieurs — lorsqu'un fournisseur atteint sa limite, le plugin bascule automatiquement vers le suivant. Les clés peuvent être modifiées ou supprimées à tout moment."
 
 msgid "Enabled"
 msgstr "Activé"
@@ -288,14 +301,20 @@ msgstr "Statut"
 msgid "Enter API key..."
 msgstr "Saisir la clé API..."
 
+msgid "Get API key"
+msgstr "Obtenir une clé API"
+
 msgid "No key required"
 msgstr "Aucune clé requise"
 
 msgid "Available"
 msgstr "Disponible"
 
-msgid "No key"
-msgstr "Aucune clé"
+msgid "Key saved"
+msgstr "Clé enregistrée"
+
+msgid "Missing key"
+msgstr "Clé manquante"
 
 msgid "Disabled"
 msgstr "Désactivé"
@@ -303,39 +322,104 @@ msgstr "Désactivé"
 msgid "Save Providers"
 msgstr "Enregistrer les fournisseurs"
 
-#: AI Provider labels
+#: AI Providers tab — test key
+msgid "Test"
+msgstr "Tester"
+
+msgid "Testing..."
+msgstr "Test en cours..."
+
+msgid "Connected"
+msgstr "Connecté"
+
+msgid "Invalid"
+msgstr "Invalide"
+
+msgid "Error"
+msgstr "Erreur"
+
+#: AI Providers tab — OpenRouter model
+#. translators: %s: link to OpenRouter models page
+msgid "Model ID (leave blank for default). %s"
+msgstr "ID du modèle (laisser vide par défaut). %s"
+
+msgid "Browse models"
+msgstr "Parcourir les modèles"
+
+#: AI Provider labels + descriptions
 msgid "Mock (Development)"
 msgstr "Mock (Développement)"
 
-msgid "Returns placeholder text for testing — no API key needed."
-msgstr "Renvoie un texte de remplacement pour les tests — aucune clé API requise."
-
-msgid "Google Gemini"
-msgstr "Google Gemini"
-
-msgid "Free API key — 15 requests/min, 1 500/day."
-msgstr "Clé API gratuite — 15 requêtes/min, 1 500/jour."
+msgid "Returns placeholder text for testing — no API key needed"
+msgstr "Renvoie un texte de remplacement pour les tests — aucune clé API requise"
 
 msgid "Groq"
 msgstr "Groq"
 
-msgid "Free API key — 30 requests/min, 6 000/day."
-msgstr "Clé API gratuite — 30 requêtes/min, 6 000/jour."
+msgid "Free — fast, good quality, generous limits"
+msgstr "Gratuit — rapide, bonne qualité, limites généreuses"
+
+msgid "30 req/min · 6,000/day"
+msgstr "30 req/min · 6 000/jour"
+
+msgid "Google Gemini"
+msgstr "Google Gemini"
+
+msgid "Free — reliable, good all-round quality"
+msgstr "Gratuit — fiable, bonne qualité générale"
+
+msgid "10 req/min · 250/day"
+msgstr "10 req/min · 250/jour"
 
 msgid "Mistral AI"
 msgstr "Mistral AI"
 
-msgid "Free API key — 30 requests/min, 2 000/day."
-msgstr "Clé API gratuite — 30 requêtes/min, 2 000/jour."
+msgid "Free — strong on French and European languages"
+msgstr "Gratuit — excellent en français et langues européennes"
+
+msgid "30 req/min · 2,000/day"
+msgstr "30 req/min · 2 000/jour"
+
+msgid "DeepSeek"
+msgstr "DeepSeek"
+
+msgid "Very cheap — excellent writing quality"
+msgstr "Très bon marché — excellente qualité rédactionnelle"
 
 msgid "OpenAI"
 msgstr "OpenAI"
 
-msgid "Paid API key required."
-msgstr "Clé API payante requise."
+msgid "Paid — premium quality, most widely used"
+msgstr "Payant — qualité premium, le plus utilisé"
 
 msgid "Anthropic Claude"
 msgstr "Anthropic Claude"
+
+msgid "Paid — premium quality, nuanced writing"
+msgstr "Payant — qualité premium, écriture nuancée"
+
+msgid "OpenRouter"
+msgstr "OpenRouter"
+
+msgid "Pay-per-use — access 200+ models with one key"
+msgstr "Paiement à l'usage — accès à 200+ modèles avec une seule clé"
+
+#: AI Providers tab — access control
+msgid "Access Control"
+msgstr "Contrôle d'accès"
+
+msgid "Roles that can use AI"
+msgstr "Rôles autorisés à utiliser l'IA"
+
+msgid "always enabled"
+msgstr "toujours activé"
+
+msgid "Unchecked roles will not see the AI writing assistant on post edit screens."
+msgstr "Les rôles non cochés ne verront pas l'assistant d'écriture IA sur les écrans de modification d'articles."
+
+#: Throttle
+msgid "Please wait a few seconds before generating again."
+msgstr "Veuillez patienter quelques secondes avant de relancer une génération."
 
 #: Spell Checker tab — diagnostic
 msgid "Spell-Check Engine Status"
@@ -672,13 +756,13 @@ msgid "Unavailable"
 msgstr "Indisponible"
 
 msgid "%ds ago"
-msgstr "il y a %ds"
+msgstr "il y a %d s"
 
 msgid "%dm ago"
-msgstr "il y a %dm"
+msgstr "il y a %d min"
 
 msgid "%dh ago"
-msgstr "il y a %dh"
+msgstr "il y a %d h"
 
 msgid "Usage Summary"
 msgstr "Résumé d'utilisation"

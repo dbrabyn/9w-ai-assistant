@@ -60,6 +60,9 @@ class Plugin {
         // Style analysis AJAX handler.
         add_action( 'wp_ajax_9w_ai_analyze_style', [ $this, 'handle_analyze_style' ] );
 
+        // Test API key AJAX handler.
+        add_action( 'wp_ajax_9w_ai_test_key', [ $this, 'handle_test_key' ] );
+
         // Enqueue admin assets on post edit screens.
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_assets' ] );
 
@@ -83,6 +86,11 @@ class Plugin {
     public function enqueue_admin_assets( string $hook ): void {
         // Load on post.php (edit) and post-new.php (new post) screens.
         if ( ! in_array( $hook, [ 'post.php', 'post-new.php' ], true ) ) {
+            return;
+        }
+
+        // Only load for users with an allowed role.
+        if ( ! Settings::user_can_use_ai() ) {
             return;
         }
 
@@ -162,7 +170,7 @@ class Plugin {
         if ( false === get_option( '9w_ai_provider_settings' ) ) {
             update_option( '9w_ai_provider_settings', [
                 'enabled'  => [ 'mock' ],
-                'priority' => [ 'mock', 'gemini', 'groq', 'mistral', 'deepseek', 'openai', 'anthropic', 'openrouter' ],
+                'priority' => [ 'mock', 'groq', 'gemini', 'mistral', 'deepseek', 'openai', 'anthropic', 'openrouter' ],
                 'keys'     => [],
             ] );
         }
@@ -205,6 +213,44 @@ class Plugin {
             ] );
         } catch ( \RuntimeException $e ) {
             wp_send_json_error( [ 'message' => $e->getMessage() ], 503 );
+        }
+    }
+
+    /**
+     * AJAX: test a provider's API key with a minimal request.
+     */
+    public function handle_test_key(): void {
+        if ( ! check_ajax_referer( '9w_ai_nonce', 'nonce', false ) ) {
+            wp_send_json_error( [ 'message' => __( 'Security check failed.', '9w-ai-assistant' ) ], 403 );
+        }
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( [ 'message' => __( 'Permission denied.', '9w-ai-assistant' ) ], 403 );
+        }
+
+        $provider_id = sanitize_text_field( $_POST['provider_id'] ?? '' );
+        if ( empty( $provider_id ) ) {
+            wp_send_json_error( [ 'message' => __( 'Missing provider ID.', '9w-ai-assistant' ) ], 400 );
+        }
+
+        $router   = new AI_Router();
+        $provider = $router->get_provider( $provider_id );
+
+        if ( ! $provider ) {
+            wp_send_json_error( [ 'message' => __( 'Unknown provider.', '9w-ai-assistant' ) ], 400 );
+        }
+
+        // Use the key from the form field if provided (allows testing before saving).
+        $raw_key = sanitize_text_field( $_POST['api_key'] ?? '' );
+        if ( '' !== $raw_key ) {
+            $provider->set_temp_api_key( $raw_key );
+        }
+
+        $result = $provider->test_connection();
+        if ( $result['success'] ) {
+            wp_send_json_success( [ 'message' => $result['message'] ] );
+        } else {
+            wp_send_json_error( [ 'message' => $result['message'] ] );
         }
     }
 
@@ -293,7 +339,12 @@ class Plugin {
      * AJAX: dismiss onboarding notice.
      */
     public function handle_dismiss_onboarding(): void {
-        check_ajax_referer( '9w_ai_dismiss_onboarding', 'nonce' );
+        if ( ! check_ajax_referer( '9w_ai_dismiss_onboarding', 'nonce', false ) ) {
+            wp_send_json_error( [ 'message' => __( 'Security check failed.', '9w-ai-assistant' ) ], 403 );
+        }
+        if ( ! Settings::user_can_use_ai() ) {
+            wp_send_json_error( [ 'message' => __( 'Permission denied.', '9w-ai-assistant' ) ], 403 );
+        }
         update_user_meta( get_current_user_id(), '9w_ai_onboarding_dismissed', 1 );
         wp_send_json_success();
     }

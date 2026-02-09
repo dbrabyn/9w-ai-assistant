@@ -141,6 +141,63 @@
 	font-size: 13px;
 }
 
+/* API Key security info box */
+.nwai-key-security-box {
+	background: #f0f6fc;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #2271b1;
+	border-radius: 2px;
+	padding: 12px 16px;
+	margin-bottom: 20px;
+}
+
+.nwai-key-security-box h3 {
+	margin: 0 0 8px;
+	font-size: 13px;
+}
+
+.nwai-key-security-box ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.nwai-key-security-box li {
+	font-size: 13px;
+	line-height: 1.6;
+	padding-left: 18px;
+	position: relative;
+}
+
+.nwai-key-security-box li::before {
+	content: "\2713";
+	position: absolute;
+	left: 0;
+	color: #00a32a;
+	font-weight: 600;
+}
+
+.nwai-key-security-footer {
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: #50575e;
+}
+
+/* Provider help links */
+a.nwai-provider-help {
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+/* Provider model name */
+code.nwai-provider-model {
+	font-size: 11px;
+	color: #50575e;
+	background: #f0f0f1;
+	padding: 1px 5px;
+	border-radius: 3px;
+}
+
 /* Providers table */
 .nwai-providers-table {
 	border-collapse: collapse;
@@ -152,9 +209,45 @@
 	vertical-align: middle;
 }
 
+.nwai-providers-table th:first-of-type,
+.nwai-providers-table td:first-of-type,
+.nwai-providers-table th:last-of-type,
+.nwai-providers-table td:last-of-type {
+	text-align: center;
+}
+
 .nwai-providers-table td .description {
 	margin-top: 4px;
 	font-size: 12px;
+}
+
+/* Key hint: muted style when showing masked key with last 4 chars */
+.nwai-key-hint {
+	color: #50575e;
+}
+
+/* Test key button */
+.nwai-test-key-btn {
+	margin-left: 6px !important;
+	vertical-align: middle;
+}
+
+.nwai-test-key-btn.nwai-testing {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+/* Status cell needs enough room for error details */
+.nwai-status-cell {
+	min-width: 140px;
+}
+
+/* Error detail shown below status badge after a failed test */
+.nwai-test-detail {
+	margin: 4px 0 0;
+	font-size: 11px;
+	font-style: italic;
+	color: #646970;
 }
 
 /* Status badges */
@@ -180,6 +273,33 @@
 .nwai-status-off {
 	background: #f0f0f1;
 	color: #50575e;
+}
+
+.nwai-status-error {
+	background: #fcf0f1;
+	color: #8a1114;
+}
+
+/* Usage / Stats table */
+.nwai-usage-table {
+	border-collapse: collapse;
+}
+
+.nwai-usage-table th,
+.nwai-usage-table td {
+	padding: 8px 12px;
+	vertical-align: middle;
+}
+
+.nwai-usage-table th {
+	text-align: left;
+}
+
+/* Right-align numeric columns: Calls Today (3), Daily Limit (4), Requests/min (5), Last Call (6) */
+.nwai-usage-table th:nth-child(n+3),
+.nwai-usage-table td:nth-child(n+3) {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
 }
 
 /* ═══════════════════════════════════════════

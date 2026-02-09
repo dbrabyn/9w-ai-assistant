@@ -11,19 +11,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Settings {
 
-    private const PAGE_SLUG    = '9w-ai-assistant';
-    private const OPTION_GROUP = '9w_ai_settings';
+    private const PAGE_SLUG = '9w-ai-assistant';
 
     /** All available provider definitions. */
     private const PROVIDERS = [
-        'mock'       => [ 'label' => 'Mock (Development)', 'description' => 'Returns placeholder text for testing — no API key needed.' ],
-        'gemini'     => [ 'label' => 'Google Gemini',       'description' => 'Free API key — 15 requests/min, 1 500/day.' ],
-        'groq'       => [ 'label' => 'Groq',               'description' => 'Free API key — 30 requests/min, 6 000/day.' ],
-        'mistral'    => [ 'label' => 'Mistral AI',         'description' => 'Free API key — 30 requests/min, 2 000/day.' ],
-        'deepseek'   => [ 'label' => 'DeepSeek',           'description' => 'Very cheap API — great writing quality.' ],
-        'openai'     => [ 'label' => 'OpenAI',             'description' => 'Paid API key required.' ],
-        'anthropic'  => [ 'label' => 'Anthropic Claude',   'description' => 'Paid API key required.' ],
-        'openrouter' => [ 'label' => 'OpenRouter',         'description' => 'Access 200+ models via one API key.' ],
+        'mock'       => [ 'label' => 'Mock (Development)', 'description' => 'Placeholder text for testing — no API key needed.' ],
+        'groq'       => [ 'label' => 'Groq',               'description' => 'Free — fast, good quality, generous limits.' ],
+        'gemini'     => [ 'label' => 'Google Gemini',       'description' => 'Free — reliable, good all-round quality.' ],
+        'mistral'    => [ 'label' => 'Mistral AI',         'description' => 'Free — strong on French and European languages.' ],
+        'deepseek'   => [ 'label' => 'DeepSeek',           'description' => 'Very cheap — excellent writing quality.' ],
+        'openai'     => [ 'label' => 'OpenAI',             'description' => 'Paid — premium quality, most widely used.' ],
+        'anthropic'  => [ 'label' => 'Anthropic Claude',   'description' => 'Paid — premium quality, nuanced writing.' ],
+        'openrouter' => [ 'label' => 'OpenRouter',         'description' => 'Pay-per-use — access 200+ models with one key.' ],
     ];
 
     public function __construct() {
@@ -103,31 +102,33 @@ class Settings {
      * Register settings with the WP Settings API.
      */
     public function register_settings(): void {
-        register_setting( self::OPTION_GROUP, '9w_ai_site_profile', [
+        // Each tab uses its own option group so that saving one tab
+        // never triggers sanitize callbacks for unrelated options.
+        register_setting( '9w_ai_profile_group', '9w_ai_site_profile', [
             'type'              => 'array',
             'sanitize_callback' => [ $this, 'sanitize_site_profile' ],
             'default'           => [],
         ] );
 
-        register_setting( self::OPTION_GROUP, '9w_ai_provider_settings', [
+        register_setting( '9w_ai_providers_group', '9w_ai_provider_settings', [
             'type'              => 'array',
             'sanitize_callback' => [ $this, 'sanitize_provider_settings' ],
             'default'           => [],
         ] );
 
-        register_setting( self::OPTION_GROUP, '9w_ai_style_settings', [
+        register_setting( '9w_ai_style_group', '9w_ai_style_settings', [
             'type'              => 'array',
             'sanitize_callback' => [ $this, 'sanitize_style_settings' ],
             'default'           => [],
         ] );
 
-        register_setting( self::OPTION_GROUP, '9w_ai_spell_checker_settings', [
+        register_setting( '9w_ai_spell_group', '9w_ai_spell_checker_settings', [
             'type'              => 'array',
             'sanitize_callback' => [ $this, 'sanitize_spell_checker_settings' ],
             'default'           => [],
         ] );
 
-        register_setting( self::OPTION_GROUP, '9w_ai_custom_dictionary', [
+        register_setting( '9w_ai_spell_group', '9w_ai_custom_dictionary', [
             'type'              => 'array',
             'sanitize_callback' => [ $this, 'sanitize_custom_dictionary' ],
             'default'           => [],
@@ -139,7 +140,7 @@ class Settings {
      */
     public function sanitize_site_profile( mixed $input ): array {
         if ( ! is_array( $input ) ) {
-            return [];
+            return get_option( '9w_ai_site_profile', [] );
         }
 
         $clean = [];
@@ -178,7 +179,7 @@ class Settings {
      */
     public function sanitize_provider_settings( mixed $input ): array {
         if ( ! is_array( $input ) ) {
-            return [];
+            return get_option( '9w_ai_provider_settings', [] );
         }
 
         $existing = get_option( '9w_ai_provider_settings', [] );
@@ -206,7 +207,9 @@ class Settings {
         $clean['keys'] = $existing['keys'] ?? [];
         foreach ( array_keys( self::PROVIDERS ) as $provider_id ) {
             $key_value = $input['keys'][ $provider_id ] ?? '';
-            if ( '' !== $key_value && '••••••••' !== $key_value ) {
+            // Mask starts with 8 bullets — means user didn't change the key.
+            $is_masked = str_starts_with( $key_value, '••••••••' );
+            if ( '' !== $key_value && ! $is_masked ) {
                 $clean['keys'][ $provider_id ] = self::encrypt_key( $key_value );
             }
             // If empty string submitted, remove the key.
@@ -218,6 +221,16 @@ class Settings {
         // OpenRouter model selection.
         $clean['openrouter_model'] = sanitize_text_field( $input['openrouter_model'] ?? '' );
 
+        // Allowed roles for AI features (administrator is always included).
+        $all_roles     = array_keys( wp_roles()->roles );
+        $clean['allowed_roles'] = array_values( array_filter(
+            array_map( 'sanitize_text_field', (array) ( $input['allowed_roles'] ?? [] ) ),
+            fn( $r ) => in_array( $r, $all_roles, true )
+        ) );
+        if ( ! in_array( 'administrator', $clean['allowed_roles'], true ) ) {
+            array_unshift( $clean['allowed_roles'], 'administrator' );
+        }
+
         return $clean;
     }
 
@@ -226,7 +239,7 @@ class Settings {
      */
     public function sanitize_style_settings( mixed $input ): array {
         if ( ! is_array( $input ) ) {
-            return [];
+            return get_option( '9w_ai_style_settings', [] );
         }
 
         $clean = [];
@@ -277,7 +290,7 @@ class Settings {
      */
     public function sanitize_spell_checker_settings( mixed $input ): array {
         if ( ! is_array( $input ) ) {
-            return [];
+            return get_option( '9w_ai_spell_checker_settings', [] );
         }
 
         $clean = [];
@@ -321,7 +334,7 @@ class Settings {
      */
     public function sanitize_custom_dictionary( mixed $input ): array {
         if ( ! is_array( $input ) ) {
-            return [];
+            return get_option( '9w_ai_custom_dictionary', [] );
         }
 
         $clean = [];
@@ -351,6 +364,24 @@ class Settings {
             $result[ $slug ] = $obj->labels->singular_name ?? $obj->label;
         }
         return $result;
+    }
+
+    /**
+     * Get a masked hint for a stored encrypted key: ••••••••abcd (last 4 chars).
+     * Returns empty string if no key is stored.
+     */
+    public static function get_key_hint( string $encrypted ): string {
+        if ( empty( $encrypted ) ) {
+            return '';
+        }
+
+        $decrypted = self::decrypt_key( $encrypted );
+        $len       = mb_strlen( $decrypted );
+        if ( empty( $decrypted ) || $len < 4 ) {
+            return str_repeat( '•', max( 8, $len ) );
+        }
+
+        return str_repeat( '•', $len - 4 ) . substr( $decrypted, -4 );
     }
 
     /**
@@ -388,37 +419,57 @@ class Settings {
         return [
             'mock'       => [
                 'label'       => __( 'Mock (Development)', '9w-ai-assistant' ),
-                'description' => __( 'Returns placeholder text for testing — no API key needed.', '9w-ai-assistant' ),
-            ],
-            'gemini'     => [
-                'label'       => __( 'Google Gemini', '9w-ai-assistant' ),
-                'description' => __( 'Free API key — 15 requests/min, 1 500/day.', '9w-ai-assistant' ),
+                'description' => __( 'Returns placeholder text for testing — no API key needed', '9w-ai-assistant' ),
             ],
             'groq'       => [
                 'label'       => __( 'Groq', '9w-ai-assistant' ),
-                'description' => __( 'Free API key — 30 requests/min, 6 000/day.', '9w-ai-assistant' ),
+                'description' => __( 'Free — fast, good quality, generous limits', '9w-ai-assistant' ),
+                'model'       => 'llama-3.1-70b-versatile',
+                'quota'       => __( '30 req/min · 6,000/day', '9w-ai-assistant' ),
+            ],
+            'gemini'     => [
+                'label'       => __( 'Google Gemini', '9w-ai-assistant' ),
+                'description' => __( 'Free — reliable, good all-round quality', '9w-ai-assistant' ),
+                'model'       => 'gemini-2.5-flash',
+                'quota'       => __( '10 req/min · 250/day', '9w-ai-assistant' ),
             ],
             'mistral'    => [
                 'label'       => __( 'Mistral AI', '9w-ai-assistant' ),
-                'description' => __( 'Free API key — 30 requests/min, 2 000/day.', '9w-ai-assistant' ),
+                'description' => __( 'Free — strong on French and European languages', '9w-ai-assistant' ),
+                'model'       => 'mistral-small-latest',
+                'quota'       => __( '30 req/min · 2,000/day', '9w-ai-assistant' ),
             ],
             'deepseek'   => [
                 'label'       => __( 'DeepSeek', '9w-ai-assistant' ),
-                'description' => __( 'Very cheap API — great writing quality.', '9w-ai-assistant' ),
+                'description' => __( 'Very cheap — excellent writing quality', '9w-ai-assistant' ),
+                'model'       => 'deepseek-chat',
             ],
             'openai'     => [
                 'label'       => __( 'OpenAI', '9w-ai-assistant' ),
-                'description' => __( 'Paid API key required.', '9w-ai-assistant' ),
+                'description' => __( 'Paid — premium quality, most widely used', '9w-ai-assistant' ),
+                'model'       => 'gpt-4o-mini',
             ],
             'anthropic'  => [
                 'label'       => __( 'Anthropic Claude', '9w-ai-assistant' ),
-                'description' => __( 'Paid API key required.', '9w-ai-assistant' ),
+                'description' => __( 'Paid — premium quality, nuanced writing', '9w-ai-assistant' ),
+                'model'       => 'claude-sonnet-4-5-20250929',
             ],
             'openrouter' => [
                 'label'       => __( 'OpenRouter', '9w-ai-assistant' ),
-                'description' => __( 'Access 200+ models via one API key.', '9w-ai-assistant' ),
+                'description' => __( 'Pay-per-use — access 200+ models with one key', '9w-ai-assistant' ),
             ],
         ];
+    }
+
+    /**
+     * Check if the current user is allowed to use AI writing features.
+     */
+    public static function user_can_use_ai(): bool {
+        $settings      = get_option( '9w_ai_provider_settings', [] );
+        $allowed_roles = $settings['allowed_roles'] ?? [ 'administrator', 'editor', 'author', 'contributor' ];
+        $user          = wp_get_current_user();
+
+        return ! empty( array_intersect( $user->roles, $allowed_roles ) );
     }
 
     /**

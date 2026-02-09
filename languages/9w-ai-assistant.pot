@@ -267,8 +267,21 @@ msgstr ""
 msgid "An error occurred."
 msgstr ""
 
-#: AI Providers tab
-msgid "Enable providers and add your API keys. When a provider hits its rate limit, the plugin automatically switches to the next available one."
+#: AI Providers tab — security info box
+msgid "API Key Security"
+msgstr ""
+
+msgid "Keys are encrypted before storage and never shared"
+msgstr ""
+
+msgid "Requests are sent server-side — keys never appear in page source, logs, or errors"
+msgstr ""
+
+msgid "You remain in full control of usage and billing with each provider."
+msgstr ""
+
+#: AI Providers tab — table
+msgid "Enter one API key per provider. You can enable one or multiple providers — when one hits its rate limit, the plugin switches to the next. Keys can be changed or removed at any time."
 msgstr ""
 
 msgid "Enabled"
@@ -286,13 +299,19 @@ msgstr ""
 msgid "Enter API key..."
 msgstr ""
 
+msgid "Get API key"
+msgstr ""
+
 msgid "No key required"
 msgstr ""
 
 msgid "Available"
 msgstr ""
 
-msgid "No key"
+msgid "Key saved"
+msgstr ""
+
+msgid "Missing key"
 msgstr ""
 
 msgid "Disabled"
@@ -301,38 +320,103 @@ msgstr ""
 msgid "Save Providers"
 msgstr ""
 
-#: AI Provider labels
+#: AI Providers tab — test key
+msgid "Test"
+msgstr ""
+
+msgid "Testing..."
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Invalid"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+#: AI Providers tab — OpenRouter model
+#. translators: %s: link to OpenRouter models page
+msgid "Model ID (leave blank for default). %s"
+msgstr ""
+
+msgid "Browse models"
+msgstr ""
+
+#: AI Provider labels + descriptions
 msgid "Mock (Development)"
 msgstr ""
 
-msgid "Returns placeholder text for testing — no API key needed."
-msgstr ""
-
-msgid "Google Gemini"
-msgstr ""
-
-msgid "Free API key — 15 requests/min, 1 500/day."
+msgid "Returns placeholder text for testing — no API key needed"
 msgstr ""
 
 msgid "Groq"
 msgstr ""
 
-msgid "Free API key — 30 requests/min, 6 000/day."
+msgid "Free — fast, good quality, generous limits"
+msgstr ""
+
+msgid "30 req/min · 6,000/day"
+msgstr ""
+
+msgid "Google Gemini"
+msgstr ""
+
+msgid "Free — reliable, good all-round quality"
+msgstr ""
+
+msgid "10 req/min · 250/day"
 msgstr ""
 
 msgid "Mistral AI"
 msgstr ""
 
-msgid "Free API key — 30 requests/min, 2 000/day."
+msgid "Free — strong on French and European languages"
+msgstr ""
+
+msgid "30 req/min · 2,000/day"
+msgstr ""
+
+msgid "DeepSeek"
+msgstr ""
+
+msgid "Very cheap — excellent writing quality"
 msgstr ""
 
 msgid "OpenAI"
 msgstr ""
 
-msgid "Paid API key required."
+msgid "Paid — premium quality, most widely used"
 msgstr ""
 
 msgid "Anthropic Claude"
+msgstr ""
+
+msgid "Paid — premium quality, nuanced writing"
+msgstr ""
+
+msgid "OpenRouter"
+msgstr ""
+
+msgid "Pay-per-use — access 200+ models with one key"
+msgstr ""
+
+#: AI Providers tab — access control
+msgid "Access Control"
+msgstr ""
+
+msgid "Roles that can use AI"
+msgstr ""
+
+msgid "always enabled"
+msgstr ""
+
+msgid "Unchecked roles will not see the AI writing assistant on post edit screens."
+msgstr ""
+
+#: Throttle
+msgid "Please wait a few seconds before generating again."
 msgstr ""
 
 #: Spell Checker tab — diagnostic

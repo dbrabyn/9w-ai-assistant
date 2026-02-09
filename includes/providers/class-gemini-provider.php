@@ -10,12 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Google Gemini AI provider.
- * Free tier: 15 RPM / 1,500 RPD / 1M tokens per day.
+ * Free tier (gemini-2.5-flash): 10 RPM / 250 RPD.
  */
 class Gemini_Provider extends AI_Provider {
 
     private const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
-    private const MODEL    = 'gemini-2.0-flash';
+    private const MODEL    = 'gemini-2.5-flash';
 
     public function get_name(): string {
         return 'Google Gemini';
@@ -40,8 +40,8 @@ class Gemini_Provider extends AI_Provider {
 
     protected function get_limits(): array {
         return [
-            'daily' => 1500,
-            'rpm'   => 15,
+            'daily' => 250,
+            'rpm'   => 10,
         ];
     }
 
@@ -69,6 +69,12 @@ class Gemini_Provider extends AI_Provider {
             'generationConfig' => [
                 'maxOutputTokens' => $max_tokens,
                 'temperature'     => $temperature,
+                // Gemini 2.5 Flash is a thinking model — thinking tokens count against
+                // maxOutputTokens budget. Disable thinking for straightforward text
+                // generation to avoid truncated responses.
+                'thinkingConfig'  => [
+                    'thinkingBudget' => 0,
+                ],
             ],
         ];
 

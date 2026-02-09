@@ -3,7 +3,7 @@
  * Plugin Name: 9W AI Writing Assistant
  * Plugin URI:  https://9wdigital.com
  * Description: AI-powered writing assistant and spell checker for WordPress Classic Editor.
- * Version:     1.0.0
+ * Version:     1.1.0
  * Author:      David Brabyn - 9W
  * Author URI:  https://9wdigital.com
  * Text Domain: 9w-ai-assistant
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'NWAI_VERSION', '1.0.0' );
+define( 'NWAI_VERSION', '1.1.0' );
 define( 'NWAI_PLUGIN_FILE', __FILE__ );
 define( 'NWAI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NWAI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

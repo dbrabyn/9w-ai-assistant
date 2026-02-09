@@ -12,6 +12,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 abstract class AI_Provider implements Providers\Provider_Interface {
 
+    /** @var string Temporary API key for testing (not saved to DB). */
+    private string $temp_api_key = '';
+
+    /**
+     * Set a temporary API key for testing without saving to DB.
+     */
+    public function set_temp_api_key( string $key ): void {
+        $this->temp_api_key = $key;
+    }
+
     /**
      * Make an HTTP POST request.
      *
@@ -26,10 +36,20 @@ abstract class AI_Provider implements Providers\Provider_Interface {
             'Content-Type' => 'application/json',
         ];
 
+        $json_body = wp_json_encode( $body );
+
+        /**
+         * Fires before an AI provider API request.
+         *
+         * @param string $provider_id    Provider identifier (e.g. 'openai', 'gemini').
+         * @param int    $tokens_estimate Estimated token count based on request body length.
+         */
+        do_action( '9w_ai_before_request', $this->get_id(), (int) ( mb_strlen( $json_body ) / 4 ) );
+
         $response = wp_remote_post( $url, [
             'timeout' => 60,
             'headers' => array_merge( $default_headers, $headers ),
-            'body'    => wp_json_encode( $body ),
+            'body'    => $json_body,
         ] );
 
         if ( is_wp_error( $response ) ) {
@@ -63,7 +83,11 @@ abstract class AI_Provider implements Providers\Provider_Interface {
      * Get the decrypted API key for this provider.
      */
     protected function get_api_key(): string {
-        $settings = get_option( '9w_ai_provider_settings', [] );
+        if ( '' !== $this->temp_api_key ) {
+            return $this->temp_api_key;
+        }
+
+        $settings  = get_option( '9w_ai_provider_settings', [] );
         $encrypted = $settings['keys'][ $this->get_id() ] ?? '';
 
         if ( empty( $encrypted ) ) {
@@ -177,6 +201,30 @@ abstract class AI_Provider implements Providers\Provider_Interface {
             'daily' => 1000,
             'rpm'   => 30,
         ];
+    }
+
+    /**
+     * Test the API key by making a minimal request.
+     *
+     * @return array{ success: bool, message: string }
+     */
+    public function test_connection(): array {
+        try {
+            $result = $this->generate_text( 'Reply with exactly: OK', [
+                'max_tokens'  => 256,
+                'temperature' => 0,
+            ] );
+
+            return [
+                'success' => true,
+                'message' => __( 'Connected', '9w-ai-assistant' ),
+            ];
+        } catch ( \RuntimeException $e ) {
+            return [
+                'success' => false,
+                'message' => $e->getMessage(),
+            ];
+        }
     }
 
     /**
